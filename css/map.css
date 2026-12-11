@@ -1,0 +1,86 @@
+/* ===== World map ===== */
+.map-wrap { display: block; min-height: 0; aspect-ratio: 1000 / 620; background: #0f2f63; }
+#world { display: block; width: 100%; height: 100%; }
+
+/* Locations */
+.loc { cursor: pointer; outline: none; }
+.loc .loc-art, .loc .pin { transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .5s; transform-box: fill-box; transform-origin: 50% 100%; }
+.loc .glow { opacity: 0; transition: opacity .3s; filter: blur(14px); }
+.loc:hover .glow, .loc:focus-visible .glow { opacity: .55; }
+.loc:hover .loc-art, .loc:focus-visible .loc-art { transform: scale(1.08) translateY(-4px); }
+.loc:hover .pin, .loc:focus-visible .pin { transform: translateY(-6px); }
+.pin text { font-family: var(--font-head); font-size: 15px; font-weight: 600; fill: #fff; }
+.pin { animation: bob 3s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.pulse { animation-delay: var(--d, 0s) !important; }
+@keyframes bob { 50% { translate: 0 -5px; } }
+
+.pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.6s ease-out infinite; opacity: 0; }
+@keyframes pulse { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(1.25); opacity: 0; } }
+
+/* Focus mode while zooming: dim other locations */
+#world[data-focus] .loc { opacity: .25; transition: opacity .6s; }
+#world[data-focus="city"] .loc[data-id="city"],
+#world[data-focus="hospital"] .loc[data-id="hospital"],
+#world[data-focus="school"] .loc[data-id="school"],
+#world[data-focus="farm"] .loc[data-id="farm"],
+#world[data-focus="security"] .loc[data-id="security"] { opacity: 1; }
+#world .loc { transition: opacity .6s; }
+.zooming .pin, .zooming .clouds { opacity: 0; transition: opacity .4s; }
+
+/* Little animations */
+.tl { opacity: .25; animation: tl 6s steps(1) infinite; }
+.tl-g { animation-delay: 0s; } .tl-y { animation-delay: -4s; } .tl-r { animation-delay: -2s; }
+@keyframes tl { 0% { opacity: 1; } 33% { opacity: .25; } }
+.flag { transform-box: fill-box; transform-origin: 0 50%; animation: wave 1.6s ease-in-out infinite; }
+@keyframes wave { 50% { transform: skewY(6deg) scaleX(.9); } }
+.blades { animation: spin 4s linear infinite; }
+.radar { transform-box: fill-box; transform-origin: 50% 100%; animation: sweep 3s ease-in-out infinite alternate; }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes sweep { from { rotate: -35deg; } to { rotate: 35deg; } }
+.cloud { animation: drift 28s ease-in-out infinite alternate; }
+.cloud.c2 { animation-duration: 34s; animation-delay: -10s; }
+.cloud.c3 { animation-duration: 22s; animation-delay: -5s; }
+@keyframes drift { to { translate: 70px 0; } }
+.waves path { animation: lap 4s ease-in-out infinite alternate; }
+.waves path:nth-child(even) { animation-delay: -2s; }
+@keyframes lap { to { translate: 12px 0; opacity: .4; } }
+
+/* Tooltip */
+.map-tip {
+  position: absolute; transform: translate(-50%, calc(-100% - 14px)) scale(.92);
+  width: 240px; background: rgba(20, 26, 58, .96); border: 1px solid var(--line);
+  border-radius: 14px; padding: 12px 14px; pointer-events: none;
+  opacity: 0; transition: opacity .2s, transform .2s; box-shadow: var(--shadow); z-index: 5;
+}
+.map-tip.show { opacity: 1; transform: translate(-50%, calc(-100% - 14px)) scale(1); }
+.map-tip b { font-family: var(--font-head); font-size: 1.1rem; }
+.map-tip p { font-size: .88rem; color: var(--muted); margin: 4px 0 8px; line-height: 1.4; }
+.map-tip span { font-size: .8rem; font-weight: 700; color: var(--yellow); }
+
+/* Zoom flash into the location */
+.map-flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.map-flash.show { opacity: 1; }
+
+.map-hint {
+  position: absolute; left: 16px; bottom: 14px; font-size: .85rem; font-weight: 700;
+  background: rgba(11,16,38,.7); padding: 6px 12px; border-radius: 999px; color: var(--muted);
+  transition: opacity .3s;
+}
+.zooming .map-hint { opacity: 0; }
+
+/* Location cards under the map */
+.loc-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 22px; }
+.loc-card {
+  text-align: left; cursor: pointer; font: inherit; color: var(--text);
+  background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--c);
+  border-radius: var(--radius); padding: 16px; transition: transform .2s, box-shadow .2s;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.loc-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px color-mix(in srgb, var(--c) 30%, transparent); }
+.loc-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.loc-card-name { font-family: var(--font-head); font-size: 1.1rem; font-weight: 600; }
+.loc-card-name .done { color: var(--green); }
+.loc-card-blurb { font-size: .85rem; color: var(--muted); line-height: 1.4; }
+
+@media (max-width: 900px) { .loc-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .loc-cards { grid-template-columns: 1fr; } .map-hint { display: none; } }

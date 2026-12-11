@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIverse – Explore How AI Shapes the World</title>
+  <meta name="description" content="AIverse is an interactive world where students explore how artificial intelligence is used in real jobs, industries, and everyday life.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="logo" href="#/" aria-label="AIverse home">
+      <span class="logo-mark" aria-hidden="true">◆</span> AI<span>verse</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-nav="map">World Map</a>
+      <a href="#/learn" data-nav="learn">Learning Center</a>
+      <a href="#/progress" data-nav="progress">My Progress</a>
+      <a href="reference.html">Reference</a>
+    </nav>
+    <div class="xp-chip" title="Your XP">
+      <span class="xp-level">Lv <b id="xp-level">1</b></span>
+      <div class="xp-bar" role="progressbar" aria-label="XP to next level" aria-valuemin="0" aria-valuemax="100">
+        <div class="xp-fill" id="xp-fill"></div>
+      </div>
+      <span class="xp-num"><b id="xp-total">0</b> XP</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- World Map -->
+    <section class="page" id="page-map" data-page="map">
+      <div class="hero">
+        <h1>Welcome to <span class="grad">AIverse</span></h1>
+        <p>Pick a location on the map to discover how AI works in the real world.</p>
+      </div>
+      <div class="map-wrap" id="map-root">
+        <p class="placeholder">World map coming in the next step.</p>
+      </div>
+    </section>
+
+    <!-- Location lesson -->
+    <section class="page" id="page-location" data-page="location">
+      <div id="location-root"><p class="placeholder">Lesson loading…</p></div>
+    </section>
+
+    <!-- Learning Center -->
+    <section class="page" id="page-learn" data-page="learn">
+      <div class="hero small">
+        <h1>Learning Center</h1>
+        <p>AI Fundamentals · AI Tools &amp; Techniques · Ethical AI</p>
+      </div>
+      <div id="learn-root"><p class="placeholder">Learning sections coming soon.</p></div>
+    </section>
+
+    <!-- Progress -->
+    <section class="page" id="page-progress" data-page="progress">
+      <div class="hero small">
+        <h1>My Progress</h1>
+        <p>Your XP, badges, and completed locations.</p>
+      </div>
+      <div id="progress-root"><p class="placeholder">Progress dashboard coming soon.</p></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <p>AIverse · TSA Webmaster · <a href="reference.html">Reference page</a></p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

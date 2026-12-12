@@ -70,7 +70,7 @@ const AIverse = (() => {
   function route() {
     const parts = (location.hash.replace(/^#\/?/, "") || "").split("/");
     let page = parts[0] || "map";
-    if (page === "loc") page = "location";
+    if (page === "loc") page = "map"; // locations open on top of the zoomed map
     if (!document.getElementById("page-" + page)) page = "map";
 
     document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.dataset.page === page));

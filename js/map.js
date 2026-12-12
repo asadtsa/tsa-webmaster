@@ -10,14 +10,17 @@ LOCATIONS.forEach(l => (l.img = `assets/${l.id}.jpg`));
 window.LOCATIONS = LOCATIONS;
 
 const MapView = (() => {
-  const FULL = [0, 0, 2512, 1680];
+  const W = 2512, H = 1680, FULL = [0, 0, W, H];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let svg, wrap, tip, flash, vb = [...FULL], busy = false, built = false;
-  let lastLoc = null;
+  let page, svg, wrap, tip, panel, vb = [...FULL], built = false;
+  let current = null;   // id of the location we're zoomed into
+  let anim = 0;         // cancels an older camera move when a new one starts
 
-  // ---------- Build SVG ----------
+  // ---------- Build ----------
   function build() {
+    page = document.getElementById("page-map");
     wrap = document.getElementById("map-root");
+
     const locs = LOCATIONS.map((l, i) => {
       const w = l.name.length * 19 + 72;
       const done = AIverse.isComplete(l.id);
@@ -35,30 +38,31 @@ const MapView = (() => {
     }).join("");
 
     wrap.innerHTML = `
-      <svg id="world" viewBox="${FULL.join(" ")}" aria-label="AIverse world map">
+      <svg id="world" viewBox="${FULL.join(" ")}" preserveAspectRatio="xMidYMid slice" aria-label="AIverse world map">
         <defs>
-          <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#0b1026" stop-opacity="0"/><stop offset="1" stop-color="#0b1026" stop-opacity=".55"/></radialGradient>
+          <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".5" stop-color="#0b1026" stop-opacity="0"/><stop offset="1" stop-color="#0b1026" stop-opacity=".6"/></radialGradient>
           <filter id="soft"><feGaussianBlur stdDeviation="40"/></filter>
         </defs>
-        <image href="assets/map.jpg" x="0" y="0" width="2512" height="1680" preserveAspectRatio="xMidYMid slice"/>
+        <rect x="-3000" y="-3000" width="${W + 6000}" height="${H + 6000}" fill="#1a56a8"/>
+        <image href="assets/map.jpg" x="0" y="0" width="${W}" height="${H}"/>
         <g class="shadows" fill="#000" opacity=".16" filter="url(#soft)">
           <ellipse class="cloud c1" cx="500" cy="400" rx="260" ry="110"/>
           <ellipse class="cloud c2" cx="1900" cy="1250" rx="300" ry="120"/>
           <ellipse class="cloud c3" cx="1300" cy="200" rx="240" ry="90"/>
         </g>
         ${locs}
-        <rect class="vignette" x="-2000" y="-2000" width="6512" height="5680" fill="url(#vig)" pointer-events="none"/>
       </svg>
+      <div class="map-vignette"></div>
       <div class="map-tip" id="map-tip" aria-hidden="true"></div>
-      <div class="map-flash" id="map-flash"></div>
-      <div class="map-hint">Click a location to zoom in</div>`;
+      <div class="map-hint">Click a location to zoom in</div>
+      <aside class="lesson-panel" id="lesson-panel" aria-live="polite"></aside>`;
 
     svg = wrap.querySelector("#world");
     tip = wrap.querySelector("#map-tip");
-    flash = wrap.querySelector("#map-flash");
+    panel = wrap.querySelector("#lesson-panel");
 
     svg.querySelectorAll(".loc").forEach(g => {
-      const loc = LOCATIONS.find(l => l.id === g.dataset.id);
+      const loc = byId(g.dataset.id);
       g.addEventListener("click", () => enter(loc));
       g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); enter(loc); } });
       g.addEventListener("mouseenter", () => showTip(g, loc));
@@ -68,9 +72,10 @@ const MapView = (() => {
     });
 
     LOCATIONS.forEach(l => { const im = new Image(); im.src = l.img; });
-    buildCards();
     built = true;
   }
+
+  const byId = id => LOCATIONS.find(l => l.id === id);
 
   function buildCards() {
     let cards = document.getElementById("loc-cards");
@@ -89,20 +94,16 @@ const MapView = (() => {
         </span>
       </button>`).join("");
     cards.querySelectorAll(".loc-card").forEach(b =>
-      b.addEventListener("click", () => {
-        wrap.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-        setTimeout(() => enter(LOCATIONS.find(l => l.id === b.dataset.id)), reduceMotion ? 0 : 350);
-      }));
+      b.addEventListener("click", () => enter(byId(b.dataset.id))));
   }
 
   // ---------- Tooltip ----------
   function showTip(g, loc) {
-    if (busy) return;
+    if (current) return;
     const pin = g.querySelector(".pin rect").getBoundingClientRect();
     const box = wrap.getBoundingClientRect();
     tip.innerHTML = `<img src="${loc.img}" alt=""><div class="tip-body"><b style="color:${loc.color}">${loc.name}</b><p>${loc.blurb}</p><span>+${loc.xp} XP · Click to explore</span></div>`;
     tip.style.left = (pin.left + pin.width / 2 - box.left) + "px";
-    // Flip below the pin if there isn't room above
     const below = pin.top - box.top < tip.offsetHeight + 20;
     tip.classList.toggle("below", below);
     tip.style.top = (below ? pin.bottom - box.top : pin.top - box.top) + "px";
@@ -115,9 +116,11 @@ const MapView = (() => {
   const ease = p => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
 
   function animateVB(to, dur, done) {
+    const id = ++anim;
     if (reduceMotion) { setVB(to); done && done(); return; }
     const from = [...vb], t0 = performance.now();
     const step = t => {
+      if (id !== anim) return;
       const p = Math.min(1, (t - t0) / dur), e = ease(p);
       setVB(from.map((f, i) => f + (to[i] - f) * e));
       p < 1 ? requestAnimationFrame(step) : done && done();
@@ -125,47 +128,84 @@ const MapView = (() => {
     requestAnimationFrame(step);
   }
 
-  function focusVB(loc) { const w = loc.rx * 2.4, h = w * (1680 / 2512); return [loc.x - w / 2, loc.y - h / 2, w, h]; }
+  // Frame the location; on wide screens push it left so the lesson panel fits on the right
+  function focusVB(loc) {
+    const box = wrap.getBoundingClientRect();
+    const sidePanel = window.innerWidth > 860;
+    const aspect = box.height / box.width;
+    const w = loc.rx * (sidePanel ? 3.4 : 2.6), h = w * aspect;
+    const cx = sidePanel ? 0.29 : 0.5;
+    return [loc.x - w * cx, loc.y - h / 2, w, h];
+  }
 
+  // ---------- Enter / leave ----------
   function enter(loc) {
-    if (busy) return;
-    busy = true;
+    if (current === loc.id) return;
+    location.hash = "#/loc/" + loc.id;
+  }
+
+  function open(loc, instant) {
     hideTip();
-    lastLoc = loc;
+    current = loc.id;
+    page.classList.add("in-location");
     svg.dataset.focus = loc.id;
-    wrap.classList.add("zooming");
-    flash.style.background = `center / cover no-repeat url(${loc.img})`;
-    animateVB(focusVB(loc), 1100, () => {
-      flash.classList.add("show");
-      setTimeout(() => { location.hash = "#/loc/" + loc.id; }, reduceMotion ? 0 : 350);
+    wrap.style.setProperty("--c", loc.color);
+    if (!instant) wrap.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+
+    // Let the layout settle (hero collapses) before framing the camera
+    setTimeout(() => {
+      animateVB(focusVB(loc), instant ? 0 : 1300, () => {
+        panel.innerHTML = "";
+        if (typeof LessonView !== "undefined") LessonView.render(loc, panel);
+        panel.classList.add("show");
+        panel.scrollTop = 0;
+      });
+    }, instant ? 0 : 60);
+  }
+
+  function close() {
+    current = null;
+    panel.classList.remove("show");
+    delete svg.dataset.focus;
+    setTimeout(() => {
+      page.classList.remove("in-location");
+      buildPins();
+      buildCards();
+      animateVB(FULL, 1200);
+    }, reduceMotion ? 0 : 250);
+  }
+
+  // Redraw pins so checkmarks show up after finishing a location
+  function buildPins() {
+    LOCATIONS.forEach(l => {
+      const g = svg.querySelector(`.loc[data-id="${l.id}"]`);
+      if (g && AIverse.isComplete(l.id) && !g.dataset.done) {
+        g.dataset.done = "1";
+        const pin = g.querySelector(".pin");
+        const w = +pin.querySelector("rect").getAttribute("width");
+        pin.querySelector("text").setAttribute("x", -16);
+        pin.insertAdjacentHTML("beforeend", `<circle cx="${w / 2 - 30}" cy="0" r="16" fill="#4ade80"/><path d="M${w / 2 - 38},0 l6,6 l10,-12" stroke="#0b1026" stroke-width="4" fill="none"/>`);
+      }
     });
   }
 
-  // ---------- Page render ----------
-  function render() {
-    if (!built) build(); else buildCards();
-    busy = false;
-    flash.classList.remove("show");
-    wrap.classList.remove("zooming");
-    if (lastLoc) {
-      // Coming back from a location: start zoomed in, then pull out
-      svg.dataset.focus = lastLoc.id;
-      setVB(focusVB(lastLoc));
-      busy = true;
-      requestAnimationFrame(() => {
-        delete svg.dataset.focus;
-        animateVB(FULL, 1200, () => { busy = false; });
-      });
-      lastLoc = null;
+  // ---------- Route: #/ or #/loc/<id> ----------
+  function render(args) {
+    const firstLoad = !built;
+    if (!built) { build(); buildCards(); }
+    const loc = byId(args[0]);
+    if (loc) {
+      if (current !== loc.id) open(loc, firstLoad || reduceMotion);
+    } else if (current) {
+      close();
     } else {
-      delete svg.dataset.focus;
+      page.classList.remove("in-location");
       setVB(FULL);
     }
   }
 
-  // Rebuild pins when progress changes (e.g. checkmarks)
-  function refresh() { built = false; }
+  window.addEventListener("resize", () => { if (current) setVB(focusVB(byId(current))); });
 
   AIverse.register("map", render);
-  return { enter, refresh };
+  return { enter };
 })();

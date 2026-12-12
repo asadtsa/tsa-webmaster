@@ -24,11 +24,53 @@
 .cloud.c3 { animation-duration: 26s; animation-delay: -6s; }
 @keyframes drift { to { translate: 260px 40px; } }
 
-/* Zooming */
-.vignette { opacity: 0; transition: opacity .8s; }
-.zooming .vignette { opacity: 1; }
-.zooming .pin, .zooming .pulse, .zooming .shadows { opacity: 0 !important; }
-.zooming .zone { fill-opacity: 0 !important; stroke-opacity: 0 !important; }
+/* ===== Location mode: map stays zoomed, lesson panel on top ===== */
+#page-map .hero { max-height: 200px; overflow: hidden; transition: max-height .6s ease, opacity .4s, margin .6s; }
+#page-map.in-location .hero { max-height: 0; opacity: 0; margin-bottom: 0; }
+.loc-cards { transition: opacity .4s; }
+#page-map.in-location .loc-cards { opacity: 0; pointer-events: none; }
+
+.in-location .loc { pointer-events: none; }
+.in-location .pin, .in-location .pulse, .in-location .map-hint { opacity: 0 !important; transition: opacity .3s; }
+.in-location .zone { fill-opacity: 0 !important; stroke-opacity: 0 !important; }
+#world[data-focus] .loc { transition: opacity .6s; }
+
+.map-vignette {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .8s;
+  background: linear-gradient(90deg, transparent 45%, rgba(11,16,38,.55)), radial-gradient(ellipse at 30% 50%, transparent 45%, rgba(11,16,38,.5));
+}
+.in-location .map-vignette { opacity: 1; }
+
+.lesson-panel {
+  position: absolute; top: 16px; right: 16px; bottom: 16px; width: min(440px, 42%);
+  background: rgba(14, 19, 46, .82); backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid rgba(255,255,255,.14); border-top: 4px solid var(--c, var(--cyan));
+  border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,.45);
+  overflow-y: auto; z-index: 6;
+  opacity: 0; transform: translateX(40px); pointer-events: none;
+  transition: opacity .45s ease, transform .55s cubic-bezier(.2,.8,.2,1);
+}
+.lesson-panel.show { opacity: 1; transform: none; pointer-events: auto; }
+.lp-head { padding: 22px 24px 16px; border-bottom: 1px solid var(--line); }
+.lp-head h2 { font-size: 2rem; color: #fff; margin-top: 10px; }
+.lp-head h2::after { content: ""; display: block; width: 56px; height: 4px; border-radius: 4px; background: var(--c); margin-top: 8px; }
+.lp-head p { color: var(--muted); margin-top: 8px; font-size: .95rem; }
+.lp-back {
+  display: inline-block; font-weight: 700; font-size: .85rem; text-decoration: none; color: var(--text);
+  background: rgba(255,255,255,.08); padding: 6px 14px; border-radius: 999px; transition: background .2s;
+}
+.lp-back:hover { background: rgba(255,255,255,.16); }
+.lp-body { padding: 20px 24px 24px; }
+
+/* Phones: lesson becomes a bottom sheet over the zoomed map */
+@media (max-width: 860px) {
+  #page-map.in-location .map-wrap { aspect-ratio: auto; height: 42vh; }
+  .lesson-panel {
+    position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 56vh;
+    border-radius: 22px 22px 0 0; transform: translateY(100%);
+  }
+  .map-vignette { background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(11,16,38,.5)); }
+}
 
 /* Tooltip */
 .map-tip {
@@ -44,16 +86,11 @@
 .map-tip p { font-size: .88rem; color: var(--muted); margin: 4px 0 8px; line-height: 1.4; }
 .map-tip span { font-size: .8rem; font-weight: 700; color: var(--yellow); }
 
-/* Crossfade into the location photo */
-.map-flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
-.map-flash.show { opacity: 1; }
-
 .map-hint {
   position: absolute; left: 16px; bottom: 14px; font-size: .85rem; font-weight: 700;
   background: rgba(11,16,38,.75); padding: 6px 12px; border-radius: 999px; color: var(--text);
   transition: opacity .3s;
 }
-.zooming .map-hint { opacity: 0; }
 
 /* Location cards under the map */
 .loc-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 22px; }

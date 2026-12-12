@@ -39,6 +39,14 @@ const AIverse = (() => {
     if (level() > before) setTimeout(() => toast(`Level up! You're now level ${level()}`), 1600);
   }
 
+  // Give XP only the first time a key is earned (e.g. "city-q2")
+  function awardOnce(key, amount, reason) {
+    if (state.learned.includes(key)) return false;
+    state.learned.push(key);
+    addXP(amount, reason);
+    return true;
+  }
+
   // ----- Completion + badges -----
   function markComplete(id) {
     if (!state.completed.includes(id)) { state.completed.push(id); save(); }
@@ -85,5 +93,5 @@ const AIverse = (() => {
   window.addEventListener("hashchange", route);
   document.addEventListener("DOMContentLoaded", () => { renderXP(); route(); });
 
-  return { get state() { return state; }, addXP, markComplete, isComplete, awardBadge, toast, register, route, reset };
+  return { get state() { return state; }, addXP, awardOnce, markComplete, isComplete, awardBadge, toast, register, route, reset };
 })();

@@ -132,7 +132,7 @@ const MapView = (() => {
   function focusVB(loc) {
     const box = wrap.getBoundingClientRect();
     const sidePanel = window.innerWidth > 860;
-    const aspect = box.height / box.width;
+    const aspect = box.width && box.height ? box.height / box.width : H / W;
     const w = loc.rx * (sidePanel ? 3.4 : 2.6), h = w * aspect;
     const cx = sidePanel ? 0.29 : 0.5;
     return [loc.x - w * cx, loc.y - h / 2, w, h];

@@ -5,7 +5,7 @@ AIverse.register("location", ([id]) => {
   if (!loc) { location.hash = "#/"; return; }
 
   root.innerHTML = `
-    <div class="loc-banner" style="--c:${loc.color}">
+    <div class="loc-banner" style="--c:${loc.color};--img:url('${new URL(loc.img, document.baseURI).href}')">
       <a class="btn secondary back-btn" href="#/">← World Map</a>
       <h1>${loc.name}</h1>
       <p>${loc.blurb}</p>

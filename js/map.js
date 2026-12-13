@@ -117,7 +117,7 @@ const MapView = (() => {
 
   function animateVB(to, dur, done) {
     const id = ++anim;
-    if (reduceMotion) { setVB(to); done && done(); return; }
+    if (reduceMotion || dur <= 0) { setVB(to); done && done(); return; }
     const from = [...vb], t0 = performance.now();
     const step = t => {
       if (id !== anim) return;

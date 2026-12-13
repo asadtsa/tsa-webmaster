@@ -214,3 +214,48 @@
 .ir-dot.healthy { fill: var(--green); } .ir-dot.thirsty { fill: #ffb020; } .ir-dot.soggy { fill: #3ea6ff; }
 .ir-legend { display: flex; gap: 14px; justify-content: center; font-size: .75rem; font-weight: 700; color: var(--muted); margin-top: 6px; }
 .ir-legend .me { color: #ffd23f; } .ir-legend .ai { color: #3ee6ff; }
+
+/* ===== Security Center: inbox sorter ===== */
+.ib-top { display: flex; justify-content: space-between; font-size: .78rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+.ib-score { color: var(--c); }
+.ib-msg { background: #f4f6fb; color: #1b1f33; border-radius: 14px; padding: 14px; border: 3px solid transparent; transition: border-color .3s; animation: pop .35s ease; }
+.ib-msg.revealed.safe { border-color: var(--green); }
+.ib-msg.revealed.spam { border-color: #ffb020; }
+.ib-msg.revealed.scam { border-color: var(--red); }
+.ib-head { display: flex; gap: 10px; align-items: center; }
+.ib-type { width: 36px; height: 36px; border-radius: 50%; background: #dfe4f5; display: grid; place-items: center; font-size: 1.1rem; flex: none; }
+.ib-head b { display: block; color: #1b1f33; font-size: .95rem; }
+.ib-head small { color: #6b7192; font-size: .78rem; word-break: break-all; }
+.ib-subj { font-weight: 800; margin: 10px 0 4px; font-size: .95rem; }
+.ib-body { color: #33384f !important; font-size: .9rem !important; margin: 0 !important; }
+.rf { transition: background .4s, box-shadow .4s; border-radius: 4px; }
+.revealed .rf { background: rgba(255,90,90,.22); box-shadow: 0 2px 0 #ff5a5a; }
+.ib-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.ib-btn { font: inherit; font-weight: 800; font-size: .9rem; color: var(--text); cursor: pointer; padding: 11px 6px; border-radius: 12px; background: rgba(255,255,255,.06); border: 2px solid var(--line); transition: all .2s; }
+.ib-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.ib-btn.safe:hover:not(:disabled) { border-color: var(--green); }
+.ib-btn.spam:hover:not(:disabled) { border-color: #ffb020; }
+.ib-btn.scam:hover:not(:disabled) { border-color: var(--red); }
+.ib-btn:disabled { cursor: default; opacity: .5; }
+.ib-btn.right { opacity: 1; border-color: var(--green); background: rgba(74,222,128,.15); }
+.ib-btn.wrong { opacity: 1; border-color: var(--red); background: rgba(255,107,107,.15); animation: shake .35s; }
+.ib-key { font-size: .78rem; color: var(--muted); margin-top: 8px; text-align: center; }
+.ib-key b { color: #fff; }
+.ib-result > * { animation: pop .35s ease; }
+.ib-verdict { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: .9rem; }
+.ib-verdict.good { background: rgba(74,222,128,.12); } .ib-verdict.bad { background: rgba(255,107,107,.12); }
+.ib-ai { margin-top: 10px; padding: 12px; border-radius: 12px; background: rgba(139,108,255,.12); border: 1px solid rgba(139,108,255,.35); }
+.ib-ai.miss { background: rgba(255,176,32,.1); border-color: rgba(255,176,32,.5); }
+.ib-ai-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .9rem; }
+.ib-conf { margin-left: auto; font-size: .78rem; font-weight: 800; color: var(--muted); }
+.ib-meter { height: 6px; border-radius: 99px; background: rgba(255,255,255,.1); margin: 8px 0; overflow: hidden; }
+.ib-meter div { height: 100%; background: linear-gradient(90deg, #4ade80, #ffd23f, #ff5a5a); background-size: 360px 100%; animation: grow .7s ease; }
+@keyframes grow { from { width: 0 !important; } }
+.ib-flags { display: flex; flex-wrap: wrap; gap: 6px; }
+.ib-flags span { font-size: .75rem; font-weight: 700; background: rgba(255,90,90,.15); border: 1px solid rgba(255,90,90,.4); padding: 3px 8px; border-radius: 99px; }
+.ib-clean, .ib-note { font-size: .84rem !important; margin: 4px 0 0 !important; }
+.ib-note { color: #ffd27a !important; }
+.ib-next { margin-top: 12px; width: 100%; justify-content: center; background: var(--c); }
+.ib-final { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; }
+.ib-final b { display: block; font-family: var(--font-head); font-size: 2rem; color: #1b1f33; }
+.ib-final span { font-size: .8rem; font-weight: 800; color: #6b7192; text-transform: uppercase; }

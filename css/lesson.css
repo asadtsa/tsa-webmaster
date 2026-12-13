@@ -180,3 +180,37 @@
 .ai-dim { color: var(--muted); font-style: italic; }
 .pb-why { margin-top: 10px; font-size: .85rem; color: var(--muted); min-height: 1em; }
 .pb-why b { color: var(--c); }
+
+/* ===== Farm: irrigation planner ===== */
+.ir-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.ir-day {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 10px; padding: 6px 2px;
+  font-size: .72rem; text-align: center;
+}
+.ir-day b { font-size: .75rem; }
+.ir-ico { font-size: 1.2rem; line-height: 1.3; }
+.ir-temp { font-weight: 800; color: #ffb37a; }
+.ir-rain { color: #8fd3ff; font-weight: 700; }
+.ir-water {
+  margin-top: 4px; width: 100%; font: inherit; font-size: .66rem; font-weight: 800; cursor: pointer;
+  color: var(--muted); background: rgba(255,255,255,.06); border: 1px dashed rgba(255,255,255,.3);
+  border-radius: 6px; padding: 4px 0; transition: all .2s;
+}
+.ir-water:hover { border-color: #3ee6ff; color: #fff; }
+.ir-water.on { background: rgba(62,170,255,.3); border: 1px solid #3ea6ff; color: #fff; }
+.ir-day.ai-water::after {
+  content: "🤖"; position: absolute; top: -8px; right: -4px; font-size: .8rem;
+  background: #141a3a; border-radius: 50%; padding: 1px; animation: pop .3s ease;
+}
+.ir-chart { width: 100%; height: auto; display: block; margin-top: 12px; background: rgba(0,0,0,.2); border-radius: 12px; }
+.ir-grid { stroke: rgba(255,255,255,.08); }
+.ir-axis { fill: var(--muted); font-size: 10px; font-family: var(--font-body); font-weight: 700; }
+.ir-zone { fill: var(--green); font-size: 10px; font-weight: 800; font-family: var(--font-body); }
+.ir-line { fill: none; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; transition: all .3s; }
+.ir-line.me { stroke: #ffd23f; }
+.ir-line.ai { stroke: #3ee6ff; stroke-dasharray: 7 5; }
+.ir-dot { stroke: #0b1026; stroke-width: 2; animation: pop .3s ease; }
+.ir-dot.healthy { fill: var(--green); } .ir-dot.thirsty { fill: #ffb020; } .ir-dot.soggy { fill: #3ea6ff; }
+.ir-legend { display: flex; gap: 14px; justify-content: center; font-size: .75rem; font-weight: 700; color: var(--muted); margin-top: 6px; }
+.ir-legend .me { color: #ffd23f; } .ir-legend .ai { color: #3ee6ff; }

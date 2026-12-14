@@ -56,6 +56,7 @@ const MapView = (() => {
       </svg>
       <div class="map-vignette"></div>
       <div class="map-tip" id="map-tip" aria-hidden="true"></div>
+      <div class="map-side">
       <div class="map-intro">
         <p class="eyebrow">Interactive world</p>
         <h2>See how AI works in the real world</h2>
@@ -63,6 +64,7 @@ const MapView = (() => {
         <div class="map-intro-prog"><span class="mip-bar"><span></span></span><span class="mip-text"></span></div>
       </div>
       <nav class="loc-bar" id="loc-cards" aria-label="Locations"></nav>
+      </div>
       <aside class="lesson-panel" id="lesson-panel" aria-live="polite"></aside>`;
 
     svg = wrap.querySelector("#world");
@@ -87,16 +89,23 @@ const MapView = (() => {
 
   function buildCards() {
     const bar = wrap.querySelector("#loc-cards");
-    bar.innerHTML = LOCATIONS.map(l => {
+    bar.innerHTML = `<p class="eyebrow lb-head">Locations</p>` + LOCATIONS.map(l => {
       const done = AIverse.isComplete(l.id);
       return `
       <button class="loc-chip ${done ? "done" : ""}" data-id="${l.id}" style="--c:${l.color}">
-        <span class="lc-ic">${icon(l.icon, 16)}</span>
-        <span class="lc-txt"><b>${l.name}</b><small>${done ? "Completed" : l.xp + " XP"}</small></span>
-        ${done ? icon("circle-check", 15, "lc-done") : ""}
+        <span class="lc-thumb"><img src="${l.img}" alt=""><span class="lc-ic">${icon(l.icon, 14)}</span></span>
+        <span class="lc-txt"><b>${l.name}</b><small>${l.blurb}</small></span>
+        <span class="lc-status">${done ? icon("circle-check", 16, "lc-done") : `${l.xp} XP`}</span>
       </button>`;
     }).join("");
-    bar.querySelectorAll(".loc-chip").forEach(b => b.addEventListener("click", () => enter(byId(b.dataset.id))));
+    bar.querySelectorAll(".loc-chip").forEach(b => {
+      const g = () => svg.querySelector(`.loc[data-id="${b.dataset.id}"]`);
+      b.addEventListener("click", () => enter(byId(b.dataset.id)));
+      b.addEventListener("mouseenter", () => g().classList.add("hot"));
+      b.addEventListener("mouseleave", () => g().classList.remove("hot"));
+      b.addEventListener("focus", () => g().classList.add("hot"));
+      b.addEventListener("blur", () => g().classList.remove("hot"));
+    });
   }
 
   // ---------- Tooltip ----------
@@ -124,7 +133,8 @@ const MapView = (() => {
     const box = wrap.getBoundingClientRect();
     const Wp = box.width || 1200, Hp = box.height || 800;
     // Keep the island clear of the welcome card (left) and location bar (bottom)
-    const left = Wp > 900 ? 400 : 0, bottom = Wp > 900 ? 90 : 70, top = Wp > 900 ? 0 : 90;
+    const side = Wp > 860 ? wrap.querySelector(".map-side").offsetWidth + 24 : 0;
+    const left = side, bottom = Wp > 860 ? 0 : 70, top = Wp > 860 ? 0 : 90;
     const aw = Wp - left, ah = Hp - bottom - top;
     const sc = Math.min(aw / ISLAND.w, ah / ISLAND.h);            // screen px per map unit
     const x = ISLAND.x - left / sc - (aw / sc - ISLAND.w) / 2;

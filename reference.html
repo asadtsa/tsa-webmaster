@@ -4,17 +4,273 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reference – AIverse</title>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <meta name="description" content="Sources, permissions, technologies, and required TSA documents for the AIverse website.">
+  <meta name="theme-color" content="#09090b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=17">
+  <link rel="stylesheet" href="css/reference.css?v=17">
 </head>
-<body>
+<body data-page="reference">
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="topbar">
-    <a class="logo" href="index.html#/"><span class="logo-mark" aria-hidden="true">◆</span> AI<span>verse</span></a>
-    <nav class="nav" aria-label="Main"><a href="index.html#/">Back to AIverse</a></nav>
+    <a class="logo" href="index.html#/" aria-label="AIverse home">
+      <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 7.5v9L12 22 2 16.5v-9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 22V12M12 12 22 7.5M12 12 2 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity=".45"/></svg>
+      AIverse
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#/">World Map</a>
+      <a href="index.html#/learn">Learning Center</a>
+      <a href="index.html#/progress">My Progress</a>
+      <a href="reference.html" class="active" aria-current="page">Reference</a>
+    </nav>
   </header>
-  <main>
-    <div class="hero small"><h1>Reference Page</h1><p>Work log, copyright checklist, and sources.</p></div>
-    <div class="card"><p class="placeholder">To be completed in the final step.</p></div>
+
+  <main id="main" class="ref">
+    <header class="page-head">
+      <p class="eyebrow">Reference</p>
+      <h1>Sources, permissions &amp; documentation</h1>
+      <p>Every source of information used to build AIverse, how each image, icon, and font may be used, the technologies behind the site, and the required TSA documents.</p>
+    </header>
+
+    <nav class="ref-toc" aria-label="On this page">
+      <a href="#sources"><span>01</span> Sources of information</a>
+      <a href="#media"><span>02</span> Images, icons &amp; fonts</a>
+      <a href="#tech"><span>03</span> Technologies used</a>
+      <a href="#genai"><span>04</span> Use of generative AI</a>
+      <a href="#copyright"><span>05</span> Student Copyright Checklist</a>
+      <a href="#reflection"><span>06</span> Resources &amp; AI Reflection</a>
+      <a href="#worklog"><span>07</span> Team &amp; work log</a>
+    </nav>
+
+    <!-- 01 Sources -->
+    <section class="ref-sec" id="sources">
+      <div class="ref-sec-head"><span class="ref-num">01</span><h2>Sources of information</h2></div>
+      <p class="ref-lead">Facts and statistics shown on the site, grouped by where they appear. All lesson text and activities were written for AIverse; the sources below back up the real-world facts.</p>
+
+      <div class="ref-group">
+        <h3>City · Smart traffic</h3>
+        <ul class="ref-list">
+          <li>
+            <a href="https://www.cmu.edu/news/stories/archives/2017/june/smart-cities-competition.html" target="_blank" rel="noopener">CMU Technology Wins Le Monde International Smart Cities Competition</a>
+            <span>Carnegie Mellon University News, June 2, 2017. Surtrac reduced travel times by 25% and idling time by 40%.</span>
+          </li>
+          <li>
+            <a href="https://www.cmu.edu/news/stories/archives/2016/october/stephen-smith-frontiers.html" target="_blank" rel="noopener">Smith Drives for Smarter Traffic Signals</a>
+            <span>Carnegie Mellon University News, October 11, 2016. How Surtrac uses machine learning to time traffic lights.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="ref-group">
+        <h3>Hospital · Medical AI</h3>
+        <ul class="ref-list">
+          <li>
+            <a href="https://www.alphafold.ebi.ac.uk/" target="_blank" rel="noopener">AlphaFold Protein Structure Database</a>
+            <span>EMBL-EBI and Google DeepMind. Over 200 million protein structure predictions.</span>
+          </li>
+          <li>
+            <a href="https://www.nobelprize.org/prizes/chemistry/2024/press-release/" target="_blank" rel="noopener">The Nobel Prize in Chemistry 2024 – Press release</a>
+            <span>The Royal Swedish Academy of Sciences, October 9, 2024. Demis Hassabis and John Jumper honored for protein structure prediction.</span>
+          </li>
+          <li>
+            <a href="https://www.hhs.gov/hipaa/for-professionals/privacy/index.html" target="_blank" rel="noopener">The HIPAA Privacy Rule</a>
+            <span>U.S. Department of Health and Human Services. How health information privacy is protected in the U.S.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="ref-group">
+        <h3>School · AI tutors &amp; prompting</h3>
+        <ul class="ref-list">
+          <li>
+            <a href="https://www.khanmigo.ai/" target="_blank" rel="noopener">Khanmigo</a>
+            <span>Khan Academy. An AI tutor designed to guide learners to answers instead of giving them away.</span>
+          </li>
+          <li>
+            <a href="https://blog.khanacademy.org/how-we-built-ai-tutoring-tools" target="_blank" rel="noopener">How We Built AI Tutoring Tools</a>
+            <span>Kristen DiCerbo, Khan Academy Blog. Design choices behind an AI tutor.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="ref-group">
+        <h3>Farm · Precision agriculture</h3>
+        <ul class="ref-list">
+          <li>
+            <a href="https://deere.com/en/news/all-news/see-spray-herbicide-savings" target="_blank" rel="noopener">See &amp; Spray Customers See 59% Average Herbicide Savings in 2024</a>
+            <span>John Deere news release, September 18, 2024. Cameras and AI spray only the weeds.</span>
+          </li>
+          <li>
+            <a href="https://crops.extension.iastate.edu/cropnews/2024/08/precision-spraying-technology" target="_blank" rel="noopener">Precision Spraying Technology</a>
+            <span>Iowa State University Extension, August 2024. Independent field test of targeted spraying.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="ref-group">
+        <h3>Security Center · Spam, scams &amp; deepfakes</h3>
+        <ul class="ref-list">
+          <li>
+            <a href="https://safety.google/gmail/" target="_blank" rel="noopener">Gmail safety features</a>
+            <span>Google Safety Center. Gmail blocks more than 99.9% of spam, phishing, and malware.</span>
+          </li>
+          <li>
+            <a href="https://consumer.ftc.gov/articles/0204-family-emergency-scams" target="_blank" rel="noopener">Examples of Family Emergency Scams</a>
+            <span>Federal Trade Commission, Consumer Advice. How scammers use AI voice cloning, and how to verify a call.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="ref-group">
+        <h3>Learning Center · General AI concepts</h3>
+        <ul class="ref-list">
+          <li>
+            <a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener">Machine Learning Crash Course</a>
+            <span>Google for Developers. Machine learning, classification, and neural network basics.</span>
+          </li>
+          <li>
+            <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">AI Risk Management Framework</a>
+            <span>National Institute of Standards and Technology (NIST). Trustworthy and responsible AI, including bias and privacy.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 02 Media -->
+    <section class="ref-sec" id="media">
+      <div class="ref-sec-head"><span class="ref-num">02</span><h2>Images, icons &amp; fonts</h2></div>
+      <p class="ref-lead">No copyrighted text, images, or sound from other creators is used on this site, so no outside permission letters were required. Everything below is either created by our team or used under a free license that allows it.</p>
+
+      <div class="ref-cards">
+        <article class="ref-card">
+          <div class="ref-card-imgs">
+            <img src="assets/map.jpg" alt="AIverse island map" loading="lazy">
+            <img src="assets/city.jpg" alt="City close-up" loading="lazy">
+            <img src="assets/hospital.jpg" alt="Hospital close-up" loading="lazy">
+          </div>
+          <h3>World map &amp; location images</h3>
+          <p>The island map and the five location close-ups (City, Hospital, School, Farm, Security Center) were <b>created by our team using an AI image generator</b> (<span class="todo">[image tool name]</span>) from prompts we wrote. They are original images, not copied from any existing work.</p>
+          <span class="ref-tag">Team-created · AI-generated</span>
+        </article>
+
+        <article class="ref-card">
+          <h3>Icons</h3>
+          <p>Line icons from <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a>, used under the ISC License, which allows free use and modification as long as the notice below is kept.</p>
+          <details class="ref-license">
+            <summary>ISC License notice</summary>
+            <pre>ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</pre>
+          </details>
+          <span class="ref-tag">ISC License</span>
+        </article>
+
+        <article class="ref-card">
+          <h3>Fonts</h3>
+          <p><b>Geist</b> and <b>Geist Mono</b> by Vercel, loaded from Google Fonts. Free and open source under the <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>. Source: <a href="https://github.com/vercel/geist-font" target="_blank" rel="noopener">github.com/vercel/geist-font</a>.</p>
+          <span class="ref-tag">SIL OFL 1.1</span>
+        </article>
+
+        <article class="ref-card">
+          <h3>Activity graphics &amp; example content</h3>
+          <p>The traffic intersection, chest scans, soil moisture chart, and inbox are drawn with our own code. Every company, person, email address, and phone number in the activities (such as “BrightBank” or “Coach Rivera”) is <b>made up for teaching</b> and does not refer to a real organization or person.</p>
+          <span class="ref-tag">Original</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 Tech -->
+    <section class="ref-sec" id="tech">
+      <div class="ref-sec-head"><span class="ref-num">03</span><h2>Technologies used</h2></div>
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <tbody>
+            <tr><th>Languages</th><td>HTML5, CSS3, JavaScript (ES2020)</td></tr>
+            <tr><th>Frameworks</th><td><b>None.</b> The site is hand-coded with no web framework (no React, Vue, Next.js, etc.) and no website builder or CMS (no Wix, Squarespace, WordPress, etc.).</td></tr>
+            <tr><th>Graphics</th><td>SVG for the interactive map and charts; HTML Canvas for the traffic simulation</td></tr>
+            <tr><th>Saving progress</th><td>Browser <code>localStorage</code>. No accounts, logins, or personal data are collected.</td></tr>
+            <tr><th>Hosting</th><td>GitHub Pages (version control with Git and GitHub)</td></tr>
+            <tr><th>Tested in</th><td>Latest Google Chrome, Microsoft Edge, and Mozilla Firefox on desktop; Chrome and Safari on mobile</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 04 GenAI -->
+    <section class="ref-sec" id="genai">
+      <div class="ref-sec-head"><span class="ref-num">04</span><h2>Use of generative AI</h2></div>
+      <p class="ref-lead">Generative AI is permitted for the Webmaster event. Following the TSA guidelines on GenAI, here is a summary of how we used it. Full details are in our Resources &amp; AI Reflection (section 06).</p>
+      <ul class="ref-bullets">
+        <li><b>Code and lesson writing:</b> we used Claude (Anthropic) as a coding and writing assistant to help write the HTML, CSS, and JavaScript and to draft lesson text and quiz questions.</li>
+        <li><b>Images:</b> the map and location images were generated with <span class="todo">[image tool name]</span> from prompts our team wrote.</li>
+        <li><b>Our team's role:</b> we chose the theme and the world-map concept, planned the pages and activities, directed the design, reviewed and edited all content, fact-checked every statistic against the sources above, and tested the site on multiple browsers and devices.</li>
+      </ul>
+    </section>
+
+    <!-- 05 Copyright checklist -->
+    <section class="ref-sec" id="copyright">
+      <div class="ref-sec-head"><span class="ref-num">05</span><h2>Student Copyright Checklist</h2></div>
+      <div class="ref-pdf" data-pdf="docs/copyright-checklist.pdf">
+        <div class="ref-pdf-empty">
+          <p><b>PDF to be added.</b> Our completed and signed Student Copyright Checklist (one page) will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 AI reflection -->
+    <section class="ref-sec" id="reflection">
+      <div class="ref-sec-head"><span class="ref-num">06</span><h2>Resources &amp; AI Reflection</h2></div>
+      <div class="ref-pdf" data-pdf="docs/ai-reflection.pdf">
+        <div class="ref-pdf-empty">
+          <p><b>PDF to be added.</b> Our completed Resources and AI Reflection form (up to four pages) will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Work log -->
+    <section class="ref-sec" id="worklog">
+      <div class="ref-sec-head"><span class="ref-num">07</span><h2>Team &amp; work log</h2></div>
+      <p class="ref-lead">Team ID: <span class="todo">[Team ID]</span></p>
+      <ol class="ref-log">
+        <li><time>Dec 10, 2026</time><div><b>Planning &amp; setup</b><p>Chose the AIverse concept and five locations, split responsibilities, created the GitHub repository and the site shell with navigation and XP tracking.</p></div></li>
+        <li><time>Dec 10, 2026</time><div><b>First world map</b><p>Built an illustrated map with clickable locations and zoom transitions.</p></div></li>
+        <li><time>Dec 12, 2026</time><div><b>Realistic map</b><p>Replaced the cartoon map with team-generated realistic images; changed the design so the camera stays zoomed on a location while its lesson opens beside it.</p></div></li>
+        <li><time>Dec 12, 2026</time><div><b>Lesson engine, City, Hospital, School</b><p>Built the five-step lesson flow (Intro, Learn, Interact, Quiz, Complete) and the traffic, scan-threshold, and prompt-builder activities.</p></div></li>
+        <li><time>Dec 13, 2026</time><div><b>Farm, Security Center, Learning Center, My Progress</b><p>Added the irrigation and inbox activities, the three required learning sections, and the progress dashboard with badges.</p></div></li>
+        <li><time>Dec 13, 2026</time><div><b>Redesign &amp; testing</b><p>Redesigned the site to look cleaner and more modern, made the map full-screen, fixed layout issues on wide and mobile screens, and required a 3/4 quiz score to earn a badge after testing found it was too easy.</p></div></li>
+        <li><time>Dec 13, 2026</time><div><b>Reference page</b><p>Documented all sources, licenses, and technologies.</p></div></li>
+      </ol>
+    </section>
   </main>
+
+  <footer class="footer">
+    <span>AIverse · TSA Webmaster</span>
+    <a href="index.html#/">Back to the world map</a>
+  </footer>
+
+  <script>
+    // Show each PDF once the file has been added to the docs folder
+    document.querySelectorAll(".ref-pdf").forEach(box => {
+      const url = box.dataset.pdf;
+      fetch(url, { method: "HEAD" }).then(r => {
+        if (!r.ok) return;
+        box.innerHTML = `
+          <object data="${url}" type="application/pdf" class="ref-pdf-frame" aria-label="PDF document">
+            <p>Your browser can't show PDFs here. <a href="${url}">Open the PDF</a>.</p>
+          </object>
+          <div class="ref-pdf-actions">
+            <a class="btn" href="${url}" target="_blank" rel="noopener">Open PDF</a>
+            <a class="btn secondary" href="${url}" download>Download</a>
+          </div>`;
+      }).catch(() => {});
+    });
+  </script>
 </body>
 </html>

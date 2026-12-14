@@ -116,19 +116,27 @@ const MapView = (() => {
   // ---------- Camera ----------
   function setVB(v) { vb = v; svg.setAttribute("viewBox", v.map(n => n.toFixed(2)).join(" ")); }
 
-  // Default camera: whole image on wide screens, tighter crop of the island on phones
+  // Default camera: always fit the whole island (with its labels) on any screen shape.
+  // We stretch the island's box to the screen's shape ourselves, so the camera
+  // never has to switch fit modes (no jumps when zooming).
+  const ISLAND = { x: 110, y: 190, w: 2290, h: 1330 };
   function homeVB() {
     const box = wrap.getBoundingClientRect();
-    return box.width && box.height / box.width > H / W ? [230, 160, 2050, 1370] : FULL;
+    const Wp = box.width || 1200, Hp = box.height || 800;
+    // Keep the island clear of the welcome card (left) and location bar (bottom)
+    const left = Wp > 900 ? 400 : 0, bottom = Wp > 900 ? 90 : 70, top = Wp > 900 ? 0 : 90;
+    const aw = Wp - left, ah = Hp - bottom - top;
+    const sc = Math.min(aw / ISLAND.w, ah / ISLAND.h);            // screen px per map unit
+    const x = ISLAND.x - left / sc - (aw / sc - ISLAND.w) / 2;
+    const y = ISLAND.y - top / sc - (ah / sc - ISLAND.h) / 2;
+    return [x, y, Wp / sc, Hp / sc];
   }
 
-  // Tall screens (phones): show the whole island instead of cropping its sides
   function fitMode() {
     const box = wrap.getBoundingClientRect();
-    const tall = box.width && box.height / box.width > H / W;
-    svg.setAttribute("preserveAspectRatio", tall && !current ? "xMidYMid meet" : "xMidYMid slice");
-    svg.classList.toggle("compact", !!tall);
+    svg.classList.toggle("compact", box.width > 0 && box.width < 700);
   }
+
   const ease = p => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
 
   function animateVB(to, dur, done) {
@@ -220,7 +228,7 @@ const MapView = (() => {
     fitMode();
   }
 
-  window.addEventListener("resize", () => { if (!svg) return; fitMode(); if (current) setVB(focusVB(byId(current))); });
+  window.addEventListener("resize", () => { if (!svg) return; fitMode(); setVB(current ? focusVB(byId(current)) : homeVB()); });
 
   AIverse.register("map", render);
   return { enter };

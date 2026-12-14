@@ -1,22 +1,31 @@
-/* ===== World map ===== */
-.map-wrap { display: block; min-height: 0; aspect-ratio: 2512 / 1680; background: #0f3f8f; }
+/* ===== World map (full screen) ===== */
+.map-wrap {
+  position: relative; overflow: hidden; background: #165593;
+  height: calc(100vh - var(--nav-h)); height: calc(100dvh - var(--nav-h)); min-height: 520px;
+}
 #world { display: block; width: 100%; height: 100%; }
 
-/* Hotspots */
+/* Locations */
 .loc { cursor: pointer; outline: none; }
-.zone { fill-opacity: 0; stroke-opacity: 0; transition: fill-opacity .35s, stroke-opacity .35s; }
-.loc:hover .zone, .loc:focus-visible .zone { fill-opacity: .18; stroke-opacity: .9; }
+.zone { fill: #fff; fill-opacity: 0; stroke: #fff; stroke-opacity: 0; stroke-width: 4; stroke-dasharray: 14 10; transition: fill-opacity .25s, stroke-opacity .25s; }
+.loc:hover .zone, .loc:focus-visible .zone { fill-opacity: .08; stroke-opacity: .7; }
 
-.pin { transition: opacity .4s; }
-.pin text { font-family: var(--font-head); font-size: 32px; font-weight: 600; fill: #fff; }
-.pin > * { transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
-.loc:hover .pin > *, .loc:focus-visible .pin > * { transform: translateY(-10px); }
-.pin { animation: bob 3s ease-in-out infinite; animation-delay: var(--d, 0s); }
-@keyframes bob { 50% { translate: 0 -10px; } }
+.pin { transition: opacity .3s; animation: bob 4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes bob { 50% { translate: 0 -6px; } }
+.pin-box { fill: rgba(9, 9, 11, .88); stroke: rgba(255, 255, 255, .16); stroke-width: 2; transition: fill .2s, stroke .2s; }
+.pin-text { font-family: var(--font); font-size: 30px; font-weight: 500; fill: #fff; letter-spacing: -0.5px; }
+.pin-stem { stroke: rgba(255, 255, 255, .75); stroke-width: 3; }
+.pin-foot { stroke: #fff; stroke-width: 3; }
+.pin-check { opacity: 0; }
+.pin-check circle { fill: var(--good); }
+.pin-check path { fill: none; stroke: #09090b; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.loc.done .pin-check { opacity: 1; }
+.loc:hover .pin-box, .loc:focus-visible .pin-box { fill: #fff; stroke: #fff; }
+.loc:hover .pin-text, .loc:focus-visible .pin-text { fill: #09090b; }
 
-.pulse { transform-box: fill-box; transform-origin: center; opacity: 0; animation: pulse 3s ease-out infinite; animation-delay: var(--d, 0s); }
-@keyframes pulse { 0% { transform: scale(.7); opacity: .6; } 100% { transform: scale(1.2); opacity: 0; } }
-.loc:hover .pulse { animation-play-state: paused; opacity: 0; }
+/* Phones: bigger labels on the small island */
+#world.compact .pin-box, #world.compact .pin-text, #world.compact .pin-check, #world.compact .pin > circle { scale: 1.9; }
+#world.compact .pin-stem, #world.compact .pin-foot { display: none; }
 
 /* Drifting cloud shadows */
 .cloud { animation: drift 30s ease-in-out infinite alternate; }
@@ -24,91 +33,87 @@
 .cloud.c3 { animation-duration: 26s; animation-delay: -6s; }
 @keyframes drift { to { translate: 260px 40px; } }
 
-/* ===== Location mode: map stays zoomed, lesson panel on top ===== */
-#page-map .hero { max-height: 200px; overflow: hidden; transition: max-height .6s ease, opacity .4s, margin .6s; }
-#page-map.in-location .hero { max-height: 0; opacity: 0; margin-bottom: 0; }
-.loc-cards { transition: opacity .4s; }
-#page-map.in-location .loc-cards { opacity: 0; pointer-events: none; }
+/* Intro card + location bar */
+.map-intro {
+  position: absolute; left: 20px; top: 20px; width: min(360px, calc(100% - 40px)); z-index: 4;
+  background: rgba(9, 9, 11, .86); backdrop-filter: blur(12px); border: 1px solid var(--line-2);
+  border-radius: var(--radius); padding: 18px 20px; transition: opacity .35s, transform .35s;
+}
+.map-intro h2 { font-size: 1.3rem; margin: 6px 0 6px; letter-spacing: -0.03em; }
+.map-intro > p:not(.eyebrow) { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.map-intro-prog { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.mip-bar { flex: 1; height: 4px; background: var(--surface-3); border-radius: 2px; overflow: hidden; }
+.mip-bar span { display: block; height: 100%; width: 0; background: var(--good); transition: width .6s; }
 
+.loc-bar {
+  position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 4;
+  display: flex; gap: 4px; padding: 5px; max-width: calc(100% - 40px); overflow-x: auto;
+  background: rgba(9, 9, 11, .86); backdrop-filter: blur(12px); border: 1px solid var(--line-2); border-radius: 14px;
+  transition: opacity .35s, transform .35s;
+}
+.loc-chip {
+  display: flex; align-items: center; gap: 10px; flex: none; cursor: pointer; text-align: left;
+  font: inherit; color: var(--text); background: transparent; border: none; border-radius: 10px; padding: 8px 14px 8px 8px;
+  transition: background .15s;
+}
+.loc-chip:hover { background: var(--surface-3); }
+.lc-ic { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.lc-txt b { display: block; font-size: .88rem; font-weight: 500; line-height: 1.25; }
+.lc-txt small { display: block; font-family: var(--mono); font-size: .7rem; color: var(--dim); }
+.loc-chip.done small { color: var(--good); }
+.lc-done { color: var(--good); }
+
+/* ===== Location mode: map stays zoomed, lesson panel on top ===== */
 .in-location .loc { pointer-events: none; }
-.in-location .pin, .in-location .pulse, .in-location .map-hint { opacity: 0 !important; transition: opacity .3s; }
+.in-location .pin { opacity: 0 !important; }
 .in-location .zone { fill-opacity: 0 !important; stroke-opacity: 0 !important; }
-#world[data-focus] .loc { transition: opacity .6s; }
+.in-location .map-intro { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+.in-location .loc-bar { opacity: 0; transform: translate(-50%, 16px); pointer-events: none; }
 
 .map-vignette {
   position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .8s;
-  background: linear-gradient(90deg, transparent 45%, rgba(11,16,38,.55)), radial-gradient(ellipse at 30% 50%, transparent 45%, rgba(11,16,38,.5));
+  background: linear-gradient(90deg, transparent 40%, rgba(9,9,11,.6));
 }
 .in-location .map-vignette { opacity: 1; }
 
 .lesson-panel {
-  position: absolute; top: 16px; right: 16px; bottom: 16px; width: min(440px, 42%);
-  background: rgba(14, 19, 46, .82); backdrop-filter: blur(14px) saturate(1.3);
-  border: 1px solid rgba(255,255,255,.14); border-top: 4px solid var(--c, var(--cyan));
-  border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,.45);
-  overflow-y: auto; z-index: 6;
-  opacity: 0; transform: translateX(40px); pointer-events: none;
-  transition: opacity .45s ease, transform .55s cubic-bezier(.2,.8,.2,1);
+  position: absolute; top: 16px; right: 16px; bottom: 16px; width: min(460px, 44%);
+  background: var(--surface); border: 1px solid var(--line-2); border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.5);
+  overflow-y: auto; z-index: 6; display: flex; flex-direction: column;
+  opacity: 0; transform: translateX(24px); pointer-events: none;
+  transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1);
+  scrollbar-width: thin; scrollbar-color: var(--surface-3) transparent;
 }
 .lesson-panel.show { opacity: 1; transform: none; pointer-events: auto; }
-.lp-head { padding: 22px 24px 16px; border-bottom: 1px solid var(--line); }
-.lp-head h2 { font-size: 2rem; color: #fff; margin-top: 10px; }
-.lp-head h2::after { content: ""; display: block; width: 56px; height: 4px; border-radius: 4px; background: var(--c); margin-top: 8px; }
-.lp-head p { color: var(--muted); margin-top: 8px; font-size: .95rem; }
-.lp-back {
-  display: inline-block; font-weight: 700; font-size: .85rem; text-decoration: none; color: var(--text);
-  background: rgba(255,255,255,.08); padding: 6px 14px; border-radius: 999px; transition: background .2s;
-}
-.lp-back:hover { background: rgba(255,255,255,.16); }
-.lp-body { padding: 20px 24px 24px; }
-
-/* Phones: lesson becomes a bottom sheet over the zoomed map */
-@media (max-width: 860px) {
-  #page-map.in-location .map-wrap { aspect-ratio: auto; height: 42vh; }
-  .lesson-panel {
-    position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 56vh;
-    border-radius: 22px 22px 0 0; transform: translateY(100%);
-  }
-  .map-vignette { background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(11,16,38,.5)); }
-}
 
 /* Tooltip */
 .map-tip {
-  position: absolute; transform: translate(-50%, calc(-100% - 14px)) scale(.92);
-  width: 250px; background: rgba(20, 26, 58, .96); border: 1px solid var(--line);
-  border-radius: 14px; overflow: hidden; pointer-events: none;
-  opacity: 0; transition: opacity .2s, transform .2s; box-shadow: var(--shadow); z-index: 5;
+  position: absolute; transform: translate(-50%, calc(-100% - 12px)) scale(.97);
+  width: 260px; background: var(--surface); border: 1px solid var(--line-2);
+  border-radius: var(--radius); overflow: hidden; pointer-events: none;
+  opacity: 0; transition: opacity .15s, transform .15s; box-shadow: var(--shadow); z-index: 5;
 }
-.map-tip.show { opacity: 1; transform: translate(-50%, calc(-100% - 14px)) scale(1); }
-.map-tip img { display: block; width: 100%; height: 110px; object-fit: cover; }
-.map-tip .tip-body { padding: 10px 14px 12px; }
-.map-tip b { font-family: var(--font-head); font-size: 1.1rem; }
-.map-tip p { font-size: .88rem; color: var(--muted); margin: 4px 0 8px; line-height: 1.4; }
-.map-tip span { font-size: .8rem; font-weight: 700; color: var(--yellow); }
+.map-tip.show { opacity: 1; transform: translate(-50%, calc(-100% - 12px)) scale(1); }
+.map-tip.below { transform: translate(-50%, 16px) scale(.97); }
+.map-tip.below.show { transform: translate(-50%, 16px) scale(1); }
+.map-tip img { display: block; width: 100%; height: 120px; object-fit: cover; }
+.map-tip .tip-body { padding: 12px 14px 14px; }
+.map-tip b { font-size: 1rem; }
+.map-tip p { font-size: .85rem; color: var(--muted); margin: 3px 0 8px; line-height: 1.45; }
+.map-tip span { font-family: var(--mono); font-size: .72rem; color: var(--dim); }
 
-.map-hint {
-  position: absolute; left: 16px; bottom: 14px; font-size: .85rem; font-weight: 700;
-  background: rgba(11,16,38,.75); padding: 6px 12px; border-radius: 999px; color: var(--text);
-  transition: opacity .3s;
+/* Phones */
+@media (max-width: 860px) {
+  .map-intro { left: 12px; top: 12px; width: calc(100% - 24px); padding: 14px 16px; }
+  .map-intro > p:not(.eyebrow) { display: none; }
+  .map-intro h2 { font-size: 1.05rem; }
+  .loc-bar { bottom: 12px; max-width: calc(100% - 24px); }
+  .lc-txt small { display: none; }
+  #page-map.in-location .map-wrap { height: 42vh; min-height: 0; }
+  .lesson-panel {
+    position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 58vh;
+    border-radius: 16px 16px 0 0; transform: translateY(100%);
+  }
+  .map-vignette { background: none; }
 }
-
-/* Location cards under the map */
-.loc-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 22px; }
-.loc-card {
-  text-align: left; cursor: pointer; font: inherit; color: var(--text); overflow: hidden;
-  background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--c);
-  border-radius: var(--radius); padding: 0; transition: transform .2s, box-shadow .2s;
-  display: flex; flex-direction: column;
-}
-.loc-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px color-mix(in srgb, var(--c) 30%, transparent); }
-.loc-card img { width: 100%; height: 96px; object-fit: cover; display: block; transition: transform .4s; }
-.loc-card:hover img { transform: scale(1.06); }
-.loc-card .loc-card-text { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
-.loc-card-name { font-family: var(--font-head); font-size: 1.1rem; font-weight: 600; }
-.loc-card-name .done { color: var(--green); }
-.loc-card-blurb { font-size: .85rem; color: var(--muted); line-height: 1.4; }
-
-@media (max-width: 900px) { .loc-cards { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 520px) { .loc-cards { grid-template-columns: 1fr; } .map-hint { display: none; } }
-.map-tip.below { transform: translate(-50%, 18px) scale(.92); }
-.map-tip.below.show { transform: translate(-50%, 18px) scale(1); }

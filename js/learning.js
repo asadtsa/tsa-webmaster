@@ -2,7 +2,7 @@
 const LearningCenter = (() => {
   const SECTIONS = [
     {
-      id: "fundamentals", name: "AI Fundamentals", icon: "🧠", color: "#3ee6ff",
+      id: "fundamentals", name: "AI Fundamentals", icon: "brain", color: "#5b9cff",
       intro: "What AI is, how it learns, and the main types of AI you'll meet in the real world.",
       topics: [
         { t: "What is AI?", d: "Artificial intelligence is technology that lets computers do tasks that normally need human thinking: recognizing images, understanding language, making predictions, and making decisions. Most AI today is <b>narrow AI</b>, built to do one kind of task very well.", loc: "city" },
@@ -21,7 +21,7 @@ const LearningCenter = (() => {
       ]
     },
     {
-      id: "tools", name: "AI Tools & Techniques", icon: "🛠️", color: "#ffd23f",
+      id: "tools", name: "AI Tools & Techniques", icon: "wrench", color: "#e6b740",
       intro: "The AI tools people use every day, and the skills to use them well for school, research, and work.",
       topics: [
         { t: "Common AI tools", d: "<b>Chatbots</b> answer questions and help write. <b>Image generators</b> make pictures from text. <b>Translation tools</b> convert languages. <b>Study apps</b> adapt practice to your level. <b>Voice assistants</b> follow spoken commands.", loc: "school" },
@@ -38,7 +38,7 @@ const LearningCenter = (() => {
       ]
     },
     {
-      id: "ethics", name: "Ethical AI", icon: "⚖️", color: "#ff9fd0",
+      id: "ethics", name: "Ethical AI", icon: "scale", color: "#e879a6",
       intro: "Using AI honestly, safely, and fairly, and knowing its limits.",
       topics: [
         { t: "Academic honesty", d: "Turning in AI-written work as your own is <b>cheating</b>. Follow your teacher's AI rules, do your own thinking and writing, and <b>say how you used AI</b> when it helped.", loc: "school" },
@@ -70,13 +70,13 @@ const LearningCenter = (() => {
       <div class="lc-tabs" role="tablist">
         ${SECTIONS.map(s => `
           <a class="lc-tab ${s.id === current ? "active" : ""}" href="#/learn/${s.id}" role="tab" aria-selected="${s.id === current}" style="--c:${s.color}">
-            <span class="lc-tab-icon" aria-hidden="true">${s.icon}</span>
-            <span class="lc-tab-text"><b>${s.name}</b><small>${s.topics.length} topics${done(s.id) ? " · ✓ checked" : ""}</small></span>
+            <span class="lc-tab-icon">${icon(s.icon, 20)}</span>
+            <span class="lc-tab-text"><b>${s.name}</b><small>${s.topics.length} topics${done(s.id) ? " · Passed" : ""}</small></span>
           </a>`).join("")}
       </div>
 
       <section class="lc-section" style="--c:${sec.color}">
-        <div class="lc-intro"><h2>${sec.icon} ${sec.name}</h2><p>${sec.intro}</p></div>
+        <div class="lc-intro"><h2>${sec.name}</h2><p>${sec.intro}</p></div>
 
         <div class="lc-grid">
           ${sec.topics.map((tp, i) => {
@@ -86,7 +86,7 @@ const LearningCenter = (() => {
               <summary>${tp.t}</summary>
               <div class="lc-topic-body">
                 <p>${tp.d}</p>
-                ${loc ? `<a class="lc-where" href="#/loc/${loc.id}" style="--lc:${loc.color}">See it in action: <b>${loc.name}</b> →</a>` : ""}
+                ${loc ? `<a class="lc-where" href="#/loc/${loc.id}" style="--lc:${loc.color}">${icon(loc.icon, 14)} See it in action: <b>${loc.name}</b></a>` : ""}
               </div>
             </details>`;
           }).join("")}
@@ -94,7 +94,7 @@ const LearningCenter = (() => {
 
         ${sec.checklist ? `
           <div class="lc-checklist">
-            <h3>✅ Responsible AI checklist</h3>
+            <h3>${icon("circle-check", 18)} Responsible AI checklist</h3>
             <p>Ask yourself before using AI:</p>
             <ol>${sec.checklist.map(c => `<li>${c}</li>`).join("")}</ol>
           </div>` : ""}
@@ -137,7 +137,7 @@ const LearningCenter = (() => {
       res.className = "lc-result show good";
       if (SECTIONS.every(s => AIverse.state.learned.includes(`lc-${s.id}`))) AIverse.awardBadge("ai-scholar", "AI Scholar");
       const tab = document.querySelector(`.lc-tab[href="#/learn/${sec.id}"] small`);
-      if (tab && !tab.textContent.includes("✓")) tab.textContent += " · ✓ checked";
+      if (tab && !tab.textContent.includes("Passed")) tab.textContent += " · Passed";
     } else {
       res.innerHTML = `<b>${right}/${sec.check.length} correct.</b> Review the topics above and try again. You need all ${sec.check.length} to complete the section.`;
       res.className = "lc-result show bad";

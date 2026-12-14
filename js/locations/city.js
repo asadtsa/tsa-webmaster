@@ -12,7 +12,7 @@ LESSONS.city = {
 
   learn: [
     {
-      icon: "📡",
+      icon: "radio-tower",
       tag: "AI Fundamentals",
       title: "Step 1: Collect data",
       text: [
@@ -22,7 +22,7 @@ LESSONS.city = {
       example: "A camera counts 14 cars waiting northbound and 2 cars waiting eastbound."
     },
     {
-      icon: "🧠",
+      icon: "brain",
       tag: "Machine Learning",
       title: "Step 2: Learn patterns",
       text: [
@@ -32,7 +32,7 @@ LESSONS.city = {
       example: "The model predicts: \"In 10 minutes, Main Street will be 3× busier than now.\""
     },
     {
-      icon: "🚦",
+      icon: "traffic-cone",
       tag: "AI in Action",
       title: "Step 3: Make decisions",
       text: [
@@ -42,7 +42,7 @@ LESSONS.city = {
       example: "Input: 14 cars north vs 2 east → Model → Output: keep north green 12 more seconds."
     },
     {
-      icon: "🔒",
+      icon: "lock",
       tag: "Ethical AI",
       title: "Watching roads responsibly",
       text: [
@@ -86,6 +86,6 @@ LESSONS.city = {
     }
   ],
 
-  badge: { id: "traffic-tamer", name: "Traffic Tamer", icon: "🚦" },
+  badge: { id: "traffic-tamer", name: "Traffic Tamer", icon: "traffic-cone" },
   summary: "AI turns data (cars waiting) into decisions (light timing). It works best when it's built to respect people's privacy."
 };

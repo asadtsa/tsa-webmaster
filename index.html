@@ -5,21 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AIverse – Explore How AI Shapes the World</title>
   <meta name="description" content="AIverse is an interactive world where students explore how artificial intelligence is used in real jobs, industries, and everyday life.">
+  <meta name="theme-color" content="#09090b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=12">
-  <link rel="stylesheet" href="css/map.css?v=12">
-  <link rel="stylesheet" href="css/lesson.css?v=12">
-  <link rel="stylesheet" href="css/learning.css?v=12">
-  <link rel="stylesheet" href="css/progress.css?v=12">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/map.css?v=13">
+  <link rel="stylesheet" href="css/lesson.css?v=13">
+  <link rel="stylesheet" href="css/learning.css?v=13">
+  <link rel="stylesheet" href="css/progress.css?v=13">
 </head>
-<body>
+<body data-page="map">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
     <a class="logo" href="#/" aria-label="AIverse home">
-      <span class="logo-mark" aria-hidden="true">◆</span> AI<span>verse</span>
+      <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 7.5v9L12 22 2 16.5v-9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 22V12M12 12 22 7.5M12 12 2 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity=".45"/></svg>
+      AIverse
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#/" data-nav="map">World Map</a>
@@ -27,43 +29,37 @@
       <a href="#/progress" data-nav="progress">My Progress</a>
       <a href="reference.html">Reference</a>
     </nav>
-    <div class="xp-chip" title="Your XP">
-      <span class="xp-level">Lv <b id="xp-level">1</b></span>
-      <div class="xp-bar" role="progressbar" aria-label="XP to next level" aria-valuemin="0" aria-valuemax="100">
-        <div class="xp-fill" id="xp-fill"></div>
-      </div>
+    <a class="xp-chip" href="#/progress" title="Your level and XP">
+      <span class="xp-level">LV <b id="xp-level">1</b></span>
+      <span class="xp-bar" role="progressbar" aria-label="XP to next level" aria-valuemin="0" aria-valuemax="100"><span class="xp-fill" id="xp-fill"></span></span>
       <span class="xp-num"><b id="xp-total">0</b> XP</span>
-    </div>
+    </a>
   </header>
 
   <main id="main">
-    <!-- World Map -->
+    <!-- World Map (full screen) -->
     <section class="page" id="page-map" data-page="map">
-      <div class="hero">
-        <h1>Welcome to <span class="grad">AIverse</span></h1>
-        <p>Pick a location on the map to discover how AI works in the real world.</p>
-      </div>
-      <div class="map-wrap" id="map-root">
-        
-      </div>
+      <h1 class="sr-only">AIverse world map</h1>
+      <div class="map-wrap" id="map-root"></div>
     </section>
-
 
     <!-- Learning Center -->
     <section class="page" id="page-learn" data-page="learn">
-      <div class="hero small">
-        <h1>Learning Center</h1>
-        <p>AI Fundamentals · AI Tools &amp; Techniques · Ethical AI</p>
-      </div>
+      <header class="page-head">
+        <p class="eyebrow">Learning Center</p>
+        <h1>The three pillars of AI literacy</h1>
+        <p>Everything you need to know about AI fundamentals, the tools and techniques people use, and how to use AI ethically.</p>
+      </header>
       <div id="learn-root"></div>
     </section>
 
     <!-- Progress -->
     <section class="page" id="page-progress" data-page="progress">
-      <div class="hero small">
-        <h1>My Progress</h1>
-        <p>Your XP, badges, and completed locations.</p>
-      </div>
+      <header class="page-head">
+        <p class="eyebrow">My Progress</p>
+        <h1>Your journey through AIverse</h1>
+        <p>Track your XP, completed locations, and badges. Progress is saved in this browser.</p>
+      </header>
       <div id="progress-root"></div>
     </section>
   </main>
@@ -71,23 +67,25 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <footer class="footer">
-    <p>AIverse · TSA Webmaster · <a href="reference.html">Reference page</a></p>
+    <span>AIverse · TSA Webmaster</span>
+    <a href="reference.html">Reference page</a>
   </footer>
 
-  <script src="js/app.js?v=12"></script>
-  <script src="js/map.js?v=12"></script>
-  <script src="js/lesson.js?v=12"></script>
-  <script src="js/sims/traffic.js?v=12"></script>
-  <script src="js/sims/scans.js?v=12"></script>
-  <script src="js/sims/prompt.js?v=12"></script>
-  <script src="js/sims/irrigation.js?v=12"></script>
-  <script src="js/sims/inbox.js?v=12"></script>
-  <script src="js/locations/city.js?v=12"></script>
-  <script src="js/locations/hospital.js?v=12"></script>
-  <script src="js/locations/school.js?v=12"></script>
-  <script src="js/locations/farm.js?v=12"></script>
-  <script src="js/locations/security.js?v=12"></script>
-  <script src="js/learning.js?v=12"></script>
-  <script src="js/progress.js?v=12"></script>
+  <script src="js/icons.js?v=13"></script>
+  <script src="js/app.js?v=13"></script>
+  <script src="js/map.js?v=13"></script>
+  <script src="js/lesson.js?v=13"></script>
+  <script src="js/sims/traffic.js?v=13"></script>
+  <script src="js/sims/scans.js?v=13"></script>
+  <script src="js/sims/prompt.js?v=13"></script>
+  <script src="js/sims/irrigation.js?v=13"></script>
+  <script src="js/sims/inbox.js?v=13"></script>
+  <script src="js/locations/city.js?v=13"></script>
+  <script src="js/locations/hospital.js?v=13"></script>
+  <script src="js/locations/school.js?v=13"></script>
+  <script src="js/locations/farm.js?v=13"></script>
+  <script src="js/locations/security.js?v=13"></script>
+  <script src="js/learning.js?v=13"></script>
+  <script src="js/progress.js?v=13"></script>
 </body>
 </html>

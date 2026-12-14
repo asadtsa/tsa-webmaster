@@ -6,7 +6,7 @@ const TrafficSim = (() => {
   const SERVE = 1.0;          // seconds for one car to clear the light
   const SWITCH = 1.5;         // yellow/all-red time when the light changes
   const RATE = { ns: 0.55, ew: 0.18 }; // cars per second (north-south is busy)
-  const COLORS = ["#3ee6ff", "#ff6b6b", "#ffd23f", "#4ade80", "#f5f5f5", "#8b6cff", "#ff9f43"];
+  const COLORS = ["#e4e4e7", "#5b9cff", "#f2705f", "#e6b740", "#3f3f46", "#a1a1aa", "#9b87f5"];
 
   function rng(seed) { // mulberry32
     return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -25,8 +25,8 @@ const TrafficSim = (() => {
     el.innerHTML = `
       <canvas class="sim-canvas" width="400" height="300" aria-label="Traffic intersection simulation"></canvas>
       <div class="sim-controls">
-        <button class="btn sim-btn" data-mode="fixed">▶ Fixed timer</button>
-        <button class="btn sim-btn" data-mode="ai">▶ AI control</button>
+        <button class="btn sim-btn" data-mode="fixed">${icon("timer", 15)} Fixed timer</button>
+        <button class="btn sim-btn" data-mode="ai">${icon("cpu", 15)} AI control</button>
       </div>
       <table class="sim-table">
         <thead><tr><th>Mode</th><th>Avg. wait</th><th>Longest line</th></tr></thead>
@@ -96,28 +96,28 @@ const TrafficSim = (() => {
     }
 
     function light(x, y, on) {
-      ctx.fillStyle = "#111827"; ctx.beginPath(); ctx.roundRect(x - 7, y - 16, 14, 32, 4); ctx.fill();
-      const col = S && S.switching > 0 ? (on ? "#ffd23f" : "#ff5a5a") : (on ? "#4ade80" : "#ff5a5a");
-      ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 10;
+      ctx.fillStyle = "#09090b"; ctx.beginPath(); ctx.roundRect(x - 7, y - 16, 14, 32, 4); ctx.fill();
+      const col = S && S.switching > 0 ? (on ? "#f5b546" : "#f87171") : (on ? "#3ecf8e" : "#f87171");
+      ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 6;
       ctx.beginPath(); ctx.arc(x, on && !(S.switching > 0) ? y + 8 : y - 8, 5, 0, 7); ctx.fill();
       ctx.shadowBlur = 0;
     }
 
     function draw() {
-      ctx.fillStyle = "#4f8f4a"; ctx.fillRect(0, 0, 400, 300);
-      ctx.fillStyle = "#3a3f4b"; ctx.fillRect(175, 0, 50, 300); ctx.fillRect(0, 125, 400, 50);
-      ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.setLineDash([8, 8]); ctx.lineWidth = 2;
+      ctx.fillStyle = "#3b5e40"; ctx.fillRect(0, 0, 400, 300);
+      ctx.fillStyle = "#26272c"; ctx.fillRect(175, 0, 50, 300); ctx.fillRect(0, 125, 400, 50);
+      ctx.strokeStyle = "rgba(255,255,255,.45)"; ctx.setLineDash([8, 8]); ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(200, 0); ctx.lineTo(200, 120); ctx.moveTo(200, 180); ctx.lineTo(200, 300);
       ctx.moveTo(0, 150); ctx.lineTo(170, 150); ctx.moveTo(230, 150); ctx.lineTo(400, 150); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = "rgba(255,255,255,.75)";  // crosswalks
       for (let i = 0; i < 5; i++) { ctx.fillRect(179 + i * 9, 113, 5, 9); ctx.fillRect(163, 129 + i * 9, 9, 5); }
 
-      if (!S) { ctx.fillStyle = "rgba(11,16,38,.6)"; ctx.fillRect(0, 0, 400, 300); ctx.fillStyle = "#fff"; ctx.font = "600 16px Fredoka, sans-serif"; ctx.textAlign = "center"; ctx.fillText("Pick a mode below to start", 200, 155); ctx.textAlign = "left"; return; }
+      if (!S) { ctx.fillStyle = "rgba(9,9,11,.6)"; ctx.fillRect(0, 0, 400, 300); ctx.fillStyle = "#f4f4f5"; ctx.font = "500 15px Geist, sans-serif"; ctx.textAlign = "center"; ctx.fillText("Pick a mode below to start", 200, 155); ctx.textAlign = "left"; return; }
 
       // Queues: north-south waits on the north arm, east-west on the west arm
       S.queue.ns.slice(0, 7).forEach((c, i) => car(212, 104 - i * 17, false, c.color));
       S.queue.ew.slice(0, 9).forEach((c, i) => car(158 - i * 18, 162, true, c.color));
-      ctx.font = "700 12px Nunito, sans-serif"; ctx.fillStyle = "#fff";
+      ctx.font = "500 11px 'Geist Mono', monospace"; ctx.fillStyle = "#f4f4f5";
       if (S.queue.ns.length > 7) ctx.fillText(`+${S.queue.ns.length - 7} more`, 224, 14);
       if (S.queue.ew.length > 9) ctx.fillText(`+${S.queue.ew.length - 9}`, 4, 190);
 
@@ -127,15 +127,15 @@ const TrafficSim = (() => {
       light(158, 198, S.green === "ew");
 
       // HUD
-      ctx.fillStyle = "rgba(11,16,38,.78)"; ctx.beginPath(); ctx.roundRect(8, 8, 150, 52, 8); ctx.fill();
-      ctx.fillStyle = S.mode === "ai" ? "#3ee6ff" : "#ffd23f"; ctx.font = "700 13px Nunito, sans-serif";
-      ctx.fillText(S.mode === "ai" ? "🤖 AI control" : "⏱ Fixed timer", 16, 27);
-      ctx.fillStyle = "#cfd6ff"; ctx.font = "600 12px Nunito, sans-serif";
-      ctx.fillText(`Time ${Math.min(DURATION, S.t).toFixed(0)}s / ${DURATION}s`, 16, 47);
+      ctx.fillStyle = "rgba(9,9,11,.85)"; ctx.beginPath(); ctx.roundRect(8, 8, 140, 46, 6); ctx.fill();
+      ctx.fillStyle = "#f4f4f5"; ctx.font = "500 11px 'Geist Mono', monospace";
+      ctx.fillText(S.mode === "ai" ? "AI CONTROL" : "FIXED TIMER", 16, 27);
+      ctx.fillStyle = "#a1a1aa"; ctx.font = "400 11px 'Geist Mono', monospace";
+      ctx.fillText(`TIME ${Math.min(DURATION, S.t).toFixed(0)}s / ${DURATION}s`, 16, 44);
 
       if (S.mode === "ai" && S.note) {
-        ctx.fillStyle = "rgba(11,16,38,.82)"; ctx.beginPath(); ctx.roundRect(8, 262, 384, 30, 8); ctx.fill();
-        ctx.fillStyle = "#9ff3ff"; ctx.font = "600 12px Nunito, sans-serif"; ctx.fillText(S.note, 16, 281);
+        ctx.fillStyle = "rgba(9,9,11,.85)"; ctx.beginPath(); ctx.roundRect(8, 262, 384, 30, 6); ctx.fill();
+        ctx.fillStyle = "#f4f4f5"; ctx.font = "400 12px Geist, sans-serif"; ctx.fillText(S.note, 16, 281);
       }
     }
 
@@ -186,7 +186,7 @@ const TrafficSim = (() => {
       el.querySelectorAll(".sim-btn").forEach(b => {
         b.disabled = running;
         const m = b.dataset.mode;
-        b.textContent = (results[m] ? "↻ " : "▶ ") + (m === "ai" ? "AI control" : "Fixed timer");
+        b.innerHTML = icon(results[m] ? "rotate-ccw" : (m === "ai" ? "cpu" : "timer"), 15) + (m === "ai" ? " AI control" : " Fixed timer");
       });
     }
 

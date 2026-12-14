@@ -12,7 +12,7 @@ LESSONS.security = {
 
   learn: [
     {
-      icon: "🏷️",
+      icon: "tag",
       tag: "AI Fundamentals",
       title: "Classification: sorting with AI",
       text: [
@@ -22,7 +22,7 @@ LESSONS.security = {
       example: "Training data: 10 million messages labeled \"spam\" or \"not spam\" → the AI learns which patterns go with which."
     },
     {
-      icon: "🚩",
+      icon: "flag",
       tag: "AI Tools & Techniques",
       title: "The red flags AI looks for",
       text: [
@@ -32,7 +32,7 @@ LESSONS.security = {
       example: "Urgent + asks for password + strange link = 97% suspicious → blocked."
     },
     {
-      icon: "💳",
+      icon: "credit-card",
       tag: "Machine Learning",
       title: "Spotting the unusual",
       text: [
@@ -42,7 +42,7 @@ LESSONS.security = {
       example: "\"Did you just spend $900 in another state?\" → You reply NO → the card is frozen."
     },
     {
-      icon: "🎭",
+      icon: "drama",
       tag: "Ethical AI",
       title: "Deepfakes and misinformation",
       text: [
@@ -86,6 +86,6 @@ LESSONS.security = {
     }
   ],
 
-  badge: { id: "scam-buster", name: "Scam Buster", icon: "🛡️" },
+  badge: { id: "scam-buster", name: "Scam Buster", icon: "shield-check" },
   summary: "AI filters stop most threats by spotting patterns, but they make mistakes. Knowing the red flags yourself keeps you safe."
 };

@@ -81,6 +81,7 @@ const AIverse = (() => {
     if (page === "loc") page = "map"; // locations open on top of the zoomed map
     if (!document.getElementById("page-" + page)) page = "map";
 
+    document.body.dataset.page = page;
     document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.dataset.page === page));
     document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("active", a.dataset.nav === page));
 

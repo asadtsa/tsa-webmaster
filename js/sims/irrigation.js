@@ -4,13 +4,13 @@ const IrrigationSim = (() => {
   const START = 55, WATER = 20, GALLONS = 5000;
   const LOW = 35, HIGH = 80;   // healthy soil moisture range
   const DAYS = [
-    { d: "Mon", icon: "☀️", temp: 95, chance: 0,  evap: 14, rain: 0 },
-    { d: "Tue", icon: "☀️", temp: 97, chance: 5,  evap: 15, rain: 0 },
-    { d: "Wed", icon: "🌧️", temp: 84, chance: 90, evap: 8,  rain: 22 },
-    { d: "Thu", icon: "🌦️", temp: 79, chance: 80, evap: 5,  rain: 18 },
-    { d: "Fri", icon: "⛅", temp: 88, chance: 10, evap: 10, rain: 0 },
-    { d: "Sat", icon: "☀️", temp: 96, chance: 0,  evap: 15, rain: 0 },
-    { d: "Sun", icon: "☀️", temp: 99, chance: 0,  evap: 16, rain: 0 }
+    { d: "Mon", icon: "sun", temp: 95, chance: 0,  evap: 14, rain: 0 },
+    { d: "Tue", icon: "sun", temp: 97, chance: 5,  evap: 15, rain: 0 },
+    { d: "Wed", icon: "cloud-rain", temp: 84, chance: 90, evap: 8,  rain: 22 },
+    { d: "Thu", icon: "cloud-sun-rain", temp: 79, chance: 80, evap: 5,  rain: 18 },
+    { d: "Fri", icon: "cloud-sun", temp: 88, chance: 10, evap: 10, rain: 0 },
+    { d: "Sat", icon: "sun", temp: 96, chance: 0,  evap: 15, rain: 0 },
+    { d: "Sun", icon: "sun", temp: 99, chance: 0,  evap: 16, rain: 0 }
   ];
 
   function simulate(plan) {
@@ -43,9 +43,9 @@ const IrrigationSim = (() => {
         ${DAYS.map((d, i) => `
           <div class="ir-day">
             <b>${d.d}</b>
-            <span class="ir-ico" aria-hidden="true">${d.icon}</span>
+            <span class="ir-ico">${icon(d.icon, 20)}</span>
             <span class="ir-temp">${d.temp}°</span>
-            <span class="ir-rain" title="Chance of rain">💧${d.chance}%</span>
+            <span class="ir-rain" title="Chance of rain">${icon("droplet", 11)}${d.chance}%</span>
             <button class="ir-water" data-i="${i}" aria-pressed="false" aria-label="Water on ${d.d}">Water</button>
           </div>`).join("")}
       </div>
@@ -59,7 +59,7 @@ const IrrigationSim = (() => {
         <g class="ir-dots"></g>
       </svg>
       <div class="ir-legend"><span class="me">● Your plan</span><span class="ai">● AI plan</span><span>Soil moisture %</span></div>
-      <div class="sim-controls"><button class="btn sim-btn" id="ir-run">▶ Run my week</button><button class="btn secondary sim-btn" id="ir-ai" disabled>🤖 Show AI plan</button></div>
+      <div class="sim-controls"><button class="btn sim-btn" id="ir-run">${icon("play", 15)} Run my week</button><button class="btn secondary sim-btn" id="ir-ai" disabled>${icon("cpu", 15)} Show AI plan</button></div>
       <table class="sim-table">
         <thead><tr><th></th><th>Healthy days</th><th>Water used</th></tr></thead>
         <tbody>
@@ -78,7 +78,7 @@ const IrrigationSim = (() => {
       plan[i] = !plan[i];
       b.classList.toggle("on", plan[i]);
       b.setAttribute("aria-pressed", plan[i]);
-      b.textContent = plan[i] ? "💧 Water" : "Water";
+      b.innerHTML = plan[i] ? `${icon("droplets", 12)} Water` : "Water";
     }));
 
     function drawLine(cls, levels, upto) {
@@ -118,7 +118,7 @@ const IrrigationSim = (() => {
       animate("me", mine, () => {
         fill("me", mine);
         el.querySelector("#ir-run").disabled = false;
-        el.querySelector("#ir-run").textContent = "↻ Run again";
+        el.querySelector("#ir-run").innerHTML = `${icon("rotate-ccw", 15)} Run again`;
         el.querySelector("#ir-ai").disabled = false;
         const thirsty = mine.levels.filter(v => v < LOW).length, soggy = mine.levels.filter(v => v > HIGH).length;
         const v = el.querySelector(".sim-verdict");
@@ -146,7 +146,7 @@ const IrrigationSim = (() => {
     function compare() {
       const v = el.querySelector(".sim-verdict");
       const saved = mine.water - ai.water;
-      v.innerHTML = `<b>The AI kept the crops healthy all 7 days${saved > 0 ? ` and used ${saved.toLocaleString()} fewer gallons than your plan` : ""}.</b> It watered only on Tuesday and Sunday (the 🤖 days), because it combined the soil sensor reading with the rain forecast and skipped watering before the storms.`;
+      v.innerHTML = `<b>The AI kept the crops healthy all 7 days${saved > 0 ? ` and used ${saved.toLocaleString()} fewer gallons than your plan` : ""}.</b> It watered only on Tuesday and Sunday (marked AI), because it combined the soil sensor reading with the rain forecast and skipped watering before the storms.`;
       v.className = "sim-verdict show";
     }
 

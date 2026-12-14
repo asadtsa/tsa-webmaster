@@ -3,16 +3,16 @@
 const PromptSim = (() => {
   const BASE = "Tell me about photosynthesis.";
   const PARTS = [
-    { id: "role",    label: "🎭 Role",          text: "Act as a patient 9th-grade biology tutor.", why: "Sets the tone and level of the answer." },
-    { id: "context", label: "📍 Context",       text: "I understand that plants need sunlight, but I'm confused about the light reactions.", why: "Tells the AI exactly what you already know and where you're stuck." },
-    { id: "format",  label: "📋 Format",        text: "Explain it in 3 short bullet points with one everyday example.", why: "Controls the length and shape of the answer." },
-    { id: "goal",    label: "🎯 Learning goal", text: "Don't do my homework for me. End with one question to check if I understand.", why: "Keeps the AI as a tutor, not an answer machine (academic honesty)." }
+    { id: "role",    label: "Role", ic: "user-round",          text: "Act as a patient 9th-grade biology tutor.", why: "Sets the tone and level of the answer." },
+    { id: "context", label: "Context", ic: "map-pin",       text: "I understand that plants need sunlight, but I'm confused about the light reactions.", why: "Tells the AI exactly what you already know and where you're stuck." },
+    { id: "format",  label: "Format", ic: "list",        text: "Explain it in 3 short bullet points with one everyday example.", why: "Controls the length and shape of the answer." },
+    { id: "goal",    label: "Learning goal", ic: "target", text: "Don't do my homework for me. End with one question to check if I understand.", why: "Keeps the AI as a tutor, not an answer machine (academic honesty)." }
   ];
   const LEVELS = ["Vague", "Getting there", "Okay", "Strong", "Excellent"];
 
   function answer(on) {
     let out = "";
-    if (on.role) out += `<p class="ai-open">Great question, let's break it down together! 🌱</p>`;
+    if (on.role) out += `<p class="ai-open">Great question, let's break it down together.</p>`;
 
     if (on.format) {
       const pts = on.context
@@ -32,7 +32,7 @@ const PromptSim = (() => {
         : `<p>Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical energy. It occurs in chloroplasts and consists of the light-dependent reactions and the light-independent reactions (Calvin cycle). The overall equation is 6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂. Factors affecting the rate include light intensity, carbon dioxide concentration, and temperature. Photosynthesis is essential for life on Earth because… <span class="ai-dim">(continues for 6 more paragraphs)</span></p>`;
     }
 
-    if (on.goal) out += `<p class="ai-check"><b>Your turn:</b> In your own words, where does the oxygen released by plants come from? 🤔</p>`;
+    if (on.goal) out += `<p class="ai-check"><b>Your turn:</b> In your own words, where does the oxygen released by plants come from?</p>`;
     return out;
   }
 
@@ -40,14 +40,14 @@ const PromptSim = (() => {
     const on = {};
     let done = false;
     el.innerHTML = `
-      <div class="pb-chips">${PARTS.map(p => `<button class="pb-chip" data-id="${p.id}" aria-pressed="false">+ ${p.label}</button>`).join("")}</div>
+      <div class="pb-chips">${PARTS.map(p => `<button class="pb-chip" data-id="${p.id}" aria-pressed="false">${icon(p.ic, 15)} ${p.label}</button>`).join("")}</div>
       <div class="pb-box">
         <div class="pb-label">Your prompt</div>
         <div class="pb-prompt"></div>
       </div>
       <div class="pb-meter"><div class="pb-bar"><div class="pb-fill"></div></div><span class="pb-level"></span></div>
       <div class="pb-box ai">
-        <div class="pb-label">🤖 AI tutor's answer</div>
+        <div class="pb-label">AI tutor's answer</div>
         <div class="pb-answer"></div>
       </div>
       <div class="pb-why" aria-live="polite"></div>
@@ -73,7 +73,8 @@ const PromptSim = (() => {
         const active = !!on[c.dataset.id];
         c.classList.toggle("on", active);
         c.setAttribute("aria-pressed", active);
-        c.textContent = (active ? "✓ " : "+ ") + PARTS.find(p => p.id === c.dataset.id).label;
+        const pt = PARTS.find(p => p.id === c.dataset.id);
+        c.innerHTML = `${icon(active ? "check" : pt.ic, 15)} ${pt.label}`;
       });
 
       const part = PARTS.find(p => p.id === lastId);

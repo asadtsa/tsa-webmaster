@@ -14,7 +14,7 @@ const LessonView = (() => {
 
     el.innerHTML = `
       <div class="lp-head" style="--c:${loc.color}">
-        <a class="lp-back" href="#/" aria-label="Back to world map">← World Map</a>
+        <a class="lp-back" href="#/" aria-label="Back to world map">${icon("map", 14)} World map</a>
         <h2>${loc.name}</h2>
         <ol class="lp-steps" aria-label="Lesson steps">
           ${STEPS.map((s, i) => `<li data-i="${i}"><span class="dot">${i + 1}</span><span class="lbl">${s}</span></li>`).join("")}
@@ -22,8 +22,8 @@ const LessonView = (() => {
       </div>
       <div class="lp-body"><div class="lp-content"></div></div>
       <div class="lp-foot">
-        <button class="btn secondary" id="lp-prev">← Back</button>
-        <button class="btn" id="lp-next">Next →</button>
+        <button class="btn secondary" id="lp-prev">${icon("arrow-left", 16)} Back</button>
+        <button class="btn" id="lp-next">Next</button>
       </div>`;
 
     body = el.querySelector(".lp-content");
@@ -83,7 +83,8 @@ const LessonView = (() => {
     foot.style.display = hide ? "none" : "";
     prevBtn.style.visibility = prev ? "visible" : "hidden";
     nextBtn.style.display = next ? "" : "none";
-    nextBtn.textContent = nextLabel;
+    const arrow = nextLabel.endsWith("→");
+    nextBtn.innerHTML = nextLabel.replace(/\s*→$/, "") + (arrow ? icon("arrow-right", 16) : "");
     nextBtn.disabled = nextDisabled;
   }
 
@@ -104,7 +105,7 @@ const LessonView = (() => {
     body.innerHTML = `
       <p class="lp-kicker">Concept ${learnIdx + 1} of ${data.learn.length}${c.tag ? ` · <span class="lp-tag">${c.tag}</span>` : ""}</p>
       <div class="lp-card">
-        ${c.icon ? `<div class="lp-icon" aria-hidden="true">${c.icon}</div>` : ""}
+        ${c.icon ? `<div class="lp-icon">${icon(c.icon, 20)}</div>` : ""}
         <h3>${c.title}</h3>
         ${c.text.map(t => `<p>${t}</p>`).join("")}
         ${c.example ? `<div class="lp-example"><b>Example</b><p>${c.example}</p></div>` : ""}
@@ -177,10 +178,10 @@ const LessonView = (() => {
 
     body.innerHTML = `
       <div class="lp-done">
-        <div class="lp-trophy" aria-hidden="true">🏆</div>
+        <div class="lp-trophy">${icon("trophy", 30)}</div>
         <h3>${loc.name} complete!</h3>
         <p>You got <b>${quiz.correct} / ${total}</b> questions right.</p>
-        ${data.badge ? `<div class="lp-badge"><span>${data.badge.icon || "⭐"}</span><div><b>${data.badge.name}</b><small>Badge unlocked</small></div></div>` : ""}
+        ${data.badge ? `<div class="lp-badge"><span class="lp-badge-ic">${icon(data.badge.icon || "award", 22)}</span><div><b>${data.badge.name}</b><small>Badge unlocked</small></div></div>` : ""}
         ${data.summary ? `<div class="lp-fact"><b>Key takeaway</b><p>${data.summary}</p></div>` : ""}
         ${!firstTime ? `<p class="lp-note">You already earned the XP for this location. Try another one!</p>` : ""}
         <div class="lp-done-btns">

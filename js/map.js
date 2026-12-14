@@ -1,10 +1,10 @@
 /* ===== AIverse World Map ===== */
 const LOCATIONS = [
-  { id: "city",     name: "City",            color: "#3ee6ff", x: 1680, y: 520,  rx: 420, ry: 290, px: 1440, py: 270, xp: 100, blurb: "Smart traffic lights and transportation that learn from traffic patterns." },
-  { id: "hospital", name: "Hospital",        color: "#ff6b6b", x: 820,  y: 470,  rx: 260, ry: 170, px: 820,  py: 290, xp: 100, blurb: "How AI helps doctors spot diseases and speeds up medical research." },
-  { id: "school",   name: "School",          color: "#ffd23f", x: 1270, y: 770,  rx: 330, ry: 200, px: 1200, py: 545, xp: 100, blurb: "AI tutors, study tools, and learning that adapts to you." },
-  { id: "farm",     name: "Farm",            color: "#4ade80", x: 780,  y: 1060, rx: 330, ry: 210, px: 640,  py: 860, xp: 100, blurb: "Monitoring crops and predicting weather with sensors and AI." },
-  { id: "security", name: "Security Center", color: "#8b6cff", x: 1830, y: 1070, rx: 280, ry: 200, px: 1830, py: 840, xp: 100, blurb: "Catching spam, scams, and suspicious activity before it spreads." }
+  { id: "city",     name: "City",            color: "#5b9cff", icon: "building-2", x: 1680, y: 520,  rx: 420, ry: 290, px: 1440, py: 270, xp: 100, blurb: "Smart traffic lights and transportation that learn from traffic patterns." },
+  { id: "hospital", name: "Hospital",        color: "#f2705f", icon: "hospital", x: 820,  y: 470,  rx: 260, ry: 170, px: 820,  py: 290, xp: 100, blurb: "How AI helps doctors spot diseases and speeds up medical research." },
+  { id: "school",   name: "School",          color: "#e6b740", icon: "school", x: 1270, y: 770,  rx: 330, ry: 200, px: 1200, py: 545, xp: 100, blurb: "AI tutors, study tools, and learning that adapts to you." },
+  { id: "farm",     name: "Farm",            color: "#4cc38a", icon: "tractor", x: 780,  y: 1060, rx: 330, ry: 210, px: 640,  py: 860, xp: 100, blurb: "Monitoring crops and predicting weather with sensors and AI." },
+  { id: "security", name: "Security Center", color: "#9b87f5", icon: "shield", x: 1830, y: 1070, rx: 280, ry: 200, px: 1830, py: 840, xp: 100, blurb: "Catching spam, scams, and suspicious activity before it spreads." }
 ];
 LOCATIONS.forEach(l => (l.img = `assets/${l.id}.jpg`));
 window.LOCATIONS = LOCATIONS;
@@ -22,17 +22,17 @@ const MapView = (() => {
     wrap = document.getElementById("map-root");
 
     const locs = LOCATIONS.map((l, i) => {
-      const w = l.name.length * 19 + 72;
-      const done = AIverse.isComplete(l.id);
+      const w = l.name.length * 17 + 92;
       return `
-      <g class="loc" data-id="${l.id}" tabindex="0" role="button" aria-label="Enter ${l.name}: ${l.blurb}" style="--c:${l.color};--d:${-i * 0.6}s">
-        <ellipse class="zone" cx="${l.x}" cy="${l.y}" rx="${l.rx}" ry="${l.ry}" fill="${l.color}" stroke="${l.color}" stroke-width="6"/>
-        <ellipse class="pulse" cx="${l.x}" cy="${l.y}" rx="${l.rx * 0.8}" ry="${l.ry * 0.8}" fill="none" stroke="${l.color}" stroke-width="5"/>
+      <g class="loc" data-id="${l.id}" tabindex="0" role="button" aria-label="Enter ${l.name}: ${l.blurb}" style="--c:${l.color};--d:${-i * 0.7}s">
+        <ellipse class="zone" cx="${l.x}" cy="${l.y}" rx="${l.rx}" ry="${l.ry}"/>
         <g class="pin" transform="translate(${l.px},${l.py})">
-          <rect x="${-w / 2}" y="-32" width="${w}" height="64" rx="32" fill="rgba(11,16,38,.88)" stroke="${l.color}" stroke-width="4"/>
-          <text x="${done ? -16 : 0}" y="11" text-anchor="middle">${l.name}</text>
-          ${done ? `<circle cx="${w / 2 - 30}" cy="0" r="16" fill="#4ade80"/><path d="M${w / 2 - 38},0 l6,6 l10,-12" stroke="#0b1026" stroke-width="4" fill="none"/>` : ""}
-          <path d="M-12,32 L0,48 L12,32 Z" fill="${l.color}"/>
+          <line x1="0" y1="30" x2="0" y2="74" class="pin-stem"/>
+          <circle cx="0" cy="78" r="7" class="pin-foot" fill="${l.color}"/>
+          <rect x="${-w / 2}" y="-30" width="${w}" height="60" rx="12" class="pin-box"/>
+          <circle cx="${-w / 2 + 30}" cy="0" r="8" fill="${l.color}"/>
+          <text x="${-w / 2 + 52}" y="10" class="pin-text">${l.name}</text>
+          <g class="pin-check" transform="translate(${w / 2 - 30},0)"><circle r="13"/><path d="M-6,0 l4,4 l8,-8"/></g>
         </g>
       </g>`;
     }).join("");
@@ -42,9 +42,11 @@ const MapView = (() => {
         <defs>
           <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".5" stop-color="#0b1026" stop-opacity="0"/><stop offset="1" stop-color="#0b1026" stop-opacity=".6"/></radialGradient>
           <filter id="soft"><feGaussianBlur stdDeviation="40"/></filter>
+          <radialGradient id="edgefade" cx=".5" cy=".5" r=".5"><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+          <mask id="edgemask"><rect width="${W}" height="${H}" fill="url(#edgefade)"/></mask>
         </defs>
-        <rect x="-3000" y="-3000" width="${W + 6000}" height="${H + 6000}" fill="#1a56a8"/>
-        <image href="assets/map.jpg" x="0" y="0" width="${W}" height="${H}"/>
+        <rect x="-3000" y="-3000" width="${W + 6000}" height="${H + 6000}" fill="#165593"/>
+        <image href="assets/map.jpg" x="0" y="0" width="${W}" height="${H}" mask="url(#edgemask)" preserveAspectRatio="none"/>
         <g class="shadows" fill="#000" opacity=".16" filter="url(#soft)">
           <ellipse class="cloud c1" cx="500" cy="400" rx="260" ry="110"/>
           <ellipse class="cloud c2" cx="1900" cy="1250" rx="300" ry="120"/>
@@ -54,7 +56,13 @@ const MapView = (() => {
       </svg>
       <div class="map-vignette"></div>
       <div class="map-tip" id="map-tip" aria-hidden="true"></div>
-      <div class="map-hint">Click a location to zoom in</div>
+      <div class="map-intro">
+        <p class="eyebrow">Interactive world</p>
+        <h2>See how AI works in the real world</h2>
+        <p>Pick a location on the island to start its lesson. Each one has a short lesson, a hands-on activity, and a quiz.</p>
+        <div class="map-intro-prog"><span class="mip-bar"><span></span></span><span class="mip-text"></span></div>
+      </div>
+      <nav class="loc-bar" id="loc-cards" aria-label="Locations"></nav>
       <aside class="lesson-panel" id="lesson-panel" aria-live="polite"></aside>`;
 
     svg = wrap.querySelector("#world");
@@ -78,23 +86,17 @@ const MapView = (() => {
   const byId = id => LOCATIONS.find(l => l.id === id);
 
   function buildCards() {
-    let cards = document.getElementById("loc-cards");
-    if (!cards) {
-      cards = document.createElement("div");
-      cards.id = "loc-cards";
-      cards.className = "loc-cards";
-      wrap.after(cards);
-    }
-    cards.innerHTML = LOCATIONS.map(l => `
-      <button class="loc-card" data-id="${l.id}" style="--c:${l.color}">
-        <img src="${l.img}" alt="" loading="lazy">
-        <span class="loc-card-text">
-          <span class="loc-card-name">${l.name}${AIverse.isComplete(l.id) ? ' <span class="done">✓</span>' : ""}</span>
-          <span class="loc-card-blurb">${l.blurb}</span>
-        </span>
-      </button>`).join("");
-    cards.querySelectorAll(".loc-card").forEach(b =>
-      b.addEventListener("click", () => enter(byId(b.dataset.id))));
+    const bar = wrap.querySelector("#loc-cards");
+    bar.innerHTML = LOCATIONS.map(l => {
+      const done = AIverse.isComplete(l.id);
+      return `
+      <button class="loc-chip ${done ? "done" : ""}" data-id="${l.id}" style="--c:${l.color}">
+        <span class="lc-ic">${icon(l.icon, 16)}</span>
+        <span class="lc-txt"><b>${l.name}</b><small>${done ? "Completed" : l.xp + " XP"}</small></span>
+        ${done ? icon("circle-check", 15, "lc-done") : ""}
+      </button>`;
+    }).join("");
+    bar.querySelectorAll(".loc-chip").forEach(b => b.addEventListener("click", () => enter(byId(b.dataset.id))));
   }
 
   // ---------- Tooltip ----------
@@ -102,7 +104,7 @@ const MapView = (() => {
     if (current) return;
     const pin = g.querySelector(".pin rect").getBoundingClientRect();
     const box = wrap.getBoundingClientRect();
-    tip.innerHTML = `<img src="${loc.img}" alt=""><div class="tip-body"><b style="color:${loc.color}">${loc.name}</b><p>${loc.blurb}</p><span>+${loc.xp} XP · Click to explore</span></div>`;
+    tip.innerHTML = `<img src="${loc.img}" alt=""><div class="tip-body"><b>${loc.name}</b><p>${loc.blurb}</p><span>${loc.xp} XP · Click to explore</span></div>`;
     tip.style.left = (pin.left + pin.width / 2 - box.left) + "px";
     const below = pin.top - box.top < tip.offsetHeight + 20;
     tip.classList.toggle("below", below);
@@ -113,6 +115,20 @@ const MapView = (() => {
 
   // ---------- Camera ----------
   function setVB(v) { vb = v; svg.setAttribute("viewBox", v.map(n => n.toFixed(2)).join(" ")); }
+
+  // Default camera: whole image on wide screens, tighter crop of the island on phones
+  function homeVB() {
+    const box = wrap.getBoundingClientRect();
+    return box.width && box.height / box.width > H / W ? [230, 160, 2050, 1370] : FULL;
+  }
+
+  // Tall screens (phones): show the whole island instead of cropping its sides
+  function fitMode() {
+    const box = wrap.getBoundingClientRect();
+    const tall = box.width && box.height / box.width > H / W;
+    svg.setAttribute("preserveAspectRatio", tall && !current ? "xMidYMid meet" : "xMidYMid slice");
+    svg.classList.toggle("compact", !!tall);
+  }
   const ease = p => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
 
   function animateVB(to, dur, done) {
@@ -165,46 +181,46 @@ const MapView = (() => {
 
   function close() {
     current = null;
+    fitMode();
     panel.classList.remove("show");
     delete svg.dataset.focus;
     setTimeout(() => {
       page.classList.remove("in-location");
       buildPins();
       buildCards();
-      animateVB(FULL, 1200);
+      animateVB(homeVB(), 1200);
     }, reduceMotion ? 0 : 250);
   }
 
-  // Redraw pins so checkmarks show up after finishing a location
+  // Show checkmarks on finished locations
   function buildPins() {
     LOCATIONS.forEach(l => {
       const g = svg.querySelector(`.loc[data-id="${l.id}"]`);
-      if (g && AIverse.isComplete(l.id) && !g.dataset.done) {
-        g.dataset.done = "1";
-        const pin = g.querySelector(".pin");
-        const w = +pin.querySelector("rect").getAttribute("width");
-        pin.querySelector("text").setAttribute("x", -16);
-        pin.insertAdjacentHTML("beforeend", `<circle cx="${w / 2 - 30}" cy="0" r="16" fill="#4ade80"/><path d="M${w / 2 - 38},0 l6,6 l10,-12" stroke="#0b1026" stroke-width="4" fill="none"/>`);
-      }
+      if (g) g.classList.toggle("done", AIverse.isComplete(l.id));
     });
+    const n = LOCATIONS.filter(l => AIverse.isComplete(l.id)).length;
+    wrap.querySelector(".mip-bar span").style.width = (n / LOCATIONS.length * 100) + "%";
+    wrap.querySelector(".mip-text").textContent = `${n} of ${LOCATIONS.length} locations complete`;
   }
 
   // ---------- Route: #/ or #/loc/<id> ----------
   function render(args) {
     const firstLoad = !built;
-    if (!built) { build(); buildCards(); }
+    if (!built) { build(); buildCards(); buildPins(); }
     const loc = byId(args[0]);
     if (loc) {
       if (current !== loc.id) open(loc, firstLoad || reduceMotion);
+      fitMode();
     } else if (current) {
       close();
     } else {
       page.classList.remove("in-location");
-      setVB(FULL);
+      setVB(homeVB());
     }
+    fitMode();
   }
 
-  window.addEventListener("resize", () => { if (current) setVB(focusVB(byId(current))); });
+  window.addEventListener("resize", () => { if (!svg) return; fitMode(); if (current) setVB(focusVB(byId(current))); });
 
   AIverse.register("map", render);
   return { enter };

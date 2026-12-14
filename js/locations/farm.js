@@ -12,7 +12,7 @@ LESSONS.farm = {
 
   learn: [
     {
-      icon: "🌡️",
+      icon: "thermometer",
       tag: "AI Fundamentals",
       title: "Sensors everywhere",
       text: [
@@ -22,7 +22,7 @@ LESSONS.farm = {
       example: "A soil probe reports: \"Field 3, moisture 38%, dropping 2% per hour.\""
     },
     {
-      icon: "👁️",
+      icon: "eye",
       tag: "Computer Vision",
       title: "Teaching computers to see crops",
       text: [
@@ -32,7 +32,7 @@ LESSONS.farm = {
       example: "A drone photo shows yellow patches → the AI flags them as possible disease for the farmer to check."
     },
     {
-      icon: "📈",
+      icon: "trending-up",
       tag: "Machine Learning",
       title: "Predicting what happens next",
       text: [
@@ -42,7 +42,7 @@ LESSONS.farm = {
       example: "Hot, dry day + 90% rain chance on Wednesday → \"Water Tuesday, skip Wednesday and Thursday.\""
     },
     {
-      icon: "🤝",
+      icon: "handshake",
       tag: "Ethical AI",
       title: "Who benefits, and who owns the data?",
       text: [
@@ -86,6 +86,6 @@ LESSONS.farm = {
     }
   ],
 
-  badge: { id: "crop-whisperer", name: "Crop Whisperer", icon: "🌾" },
+  badge: { id: "crop-whisperer", name: "Crop Whisperer", icon: "wheat" },
   summary: "Farm AI combines sensors, cameras, and forecasts to use only the water and chemicals crops really need."
 };

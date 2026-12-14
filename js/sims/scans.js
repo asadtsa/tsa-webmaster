@@ -34,7 +34,7 @@ const ScanSim = (() => {
         <div class="st bad"><b class="n-missed">0</b><span>Missed</span></div>
         <div class="st warn"><b class="n-false">0</b><span>False alarms</span></div>
       </div>
-      <div class="scan-legend"><span class="lg c">✓ caught</span><span class="lg m">✕ missed</span><span class="lg f">! false alarm</span></div>
+      <div class="scan-legend"><span class="lg c">${icon("check", 13)} Caught</span><span class="lg m">${icon("x", 13)} Missed</span><span class="lg f">${icon("triangle-alert", 13)} False alarm</span></div>
       <div class="sim-verdict" aria-live="polite"></div>`;
 
     const slider = el.querySelector("input"), tiles = el.querySelectorAll(".scan");
@@ -48,10 +48,10 @@ const ScanSim = (() => {
         const x = SCANS[i], flagged = x.s >= th;
         t.className = "scan" + (flagged ? " flagged" : "");
         const mark = t.querySelector(".mark");
-        if (x.sick && flagged) { caught++; t.classList.add("caught"); mark.textContent = "✓"; }
-        else if (x.sick) { missed++; t.classList.add("missed"); mark.textContent = "✕"; }
-        else if (flagged) { fa++; t.classList.add("falsealarm"); mark.textContent = "!"; }
-        else mark.textContent = "";
+        if (x.sick && flagged) { caught++; t.classList.add("caught"); mark.innerHTML = icon("check", 13); }
+        else if (x.sick) { missed++; t.classList.add("missed"); mark.innerHTML = icon("x", 13); }
+        else if (flagged) { fa++; t.classList.add("falsealarm"); mark.innerHTML = icon("triangle-alert", 13); }
+        else mark.innerHTML = "";
       });
       el.querySelector(".n-caught").textContent = `${caught}/${SICK}`;
       el.querySelector(".n-missed").textContent = missed;

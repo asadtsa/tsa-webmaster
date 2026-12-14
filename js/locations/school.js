@@ -12,7 +12,7 @@ LESSONS.school = {
 
   learn: [
     {
-      icon: "💬",
+      icon: "message-square",
       tag: "Generative AI",
       title: "How chatbots write answers",
       text: [
@@ -22,7 +22,7 @@ LESSONS.school = {
       example: "\"The capital of France is…\" → the model predicts \"Paris\" because that pattern appears constantly in its training text."
     },
     {
-      icon: "🎯",
+      icon: "target",
       tag: "Personalized Learning",
       title: "Learning that adapts to you",
       text: [
@@ -32,7 +32,7 @@ LESSONS.school = {
       example: "A math app notices you keep missing fraction problems and gives you an extra mini-lesson on them."
     },
     {
-      icon: "🛠️",
+      icon: "wrench",
       tag: "AI Tools & Techniques",
       title: "Prompt engineering",
       text: [
@@ -42,7 +42,7 @@ LESSONS.school = {
       example: "Weak: \"photosynthesis\" → Strong: \"Act as a tutor. Explain the light reactions to a 9th grader in 3 bullet points.\""
     },
     {
-      icon: "🎓",
+      icon: "graduation-cap",
       tag: "Ethical AI",
       title: "Honesty and checking facts",
       text: [
@@ -86,6 +86,6 @@ LESSONS.school = {
     }
   ],
 
-  badge: { id: "prompt-pro", name: "Prompt Pro", icon: "✏️" },
+  badge: { id: "prompt-pro", name: "Prompt Pro", icon: "file-text" },
   summary: "Clear prompts get better answers. Use AI as a tutor, follow your school's rules, and fact-check what it tells you."
 };

@@ -12,7 +12,7 @@ LESSONS.hospital = {
 
   learn: [
     {
-      icon: "🗂️",
+      icon: "tags",
       tag: "AI Fundamentals",
       title: "Learning from labeled examples",
       text: [
@@ -22,7 +22,7 @@ LESSONS.hospital = {
       example: "50,000 labeled chest X-rays → the AI learns what pneumonia usually looks like."
     },
     {
-      icon: "🕸️",
+      icon: "network",
       tag: "Neural Networks",
       title: "How a neural network \"sees\"",
       text: [
@@ -32,7 +32,7 @@ LESSONS.hospital = {
       example: "Edges → lung outline → cloudy patch → \"87% likely pneumonia.\""
     },
     {
-      icon: "📊",
+      icon: "chart-column",
       tag: "AI Tools & Techniques",
       title: "A score, not a diagnosis",
       text: [
@@ -42,7 +42,7 @@ LESSONS.hospital = {
       example: "Cutoff 60%: every scan scoring 60% or higher gets flagged for a doctor right away."
     },
     {
-      icon: "⚖️",
+      icon: "scale",
       tag: "Ethical AI",
       title: "Bias and privacy in health AI",
       text: [
@@ -86,6 +86,6 @@ LESSONS.hospital = {
     }
   ],
 
-  badge: { id: "scan-spotter", name: "Scan Spotter", icon: "🩺" },
+  badge: { id: "scan-spotter", name: "Scan Spotter", icon: "stethoscope" },
   summary: "Medical AI is a fast second set of eyes. It gives scores, people choose the cutoffs, and doctors make the final call."
 };

@@ -9,8 +9,8 @@ const ProgressView = (() => {
       const b = (window.LESSONS[l.id] || {}).badge;
       return b && { ...b, how: `Complete the ${l.name}`, color: l.color };
     }).filter(Boolean);
-    list.push({ id: "ai-scholar", name: "AI Scholar", icon: "🎓", how: "Pass all 3 Learning Center checks", color: "#ff9fd0" });
-    list.push({ id: "world-explorer", name: "World Explorer", icon: "🌍", how: "Complete all 5 locations", color: "#ffd23f" });
+    list.push({ id: "ai-scholar", name: "AI Scholar", icon: "graduation-cap", how: "Pass all 3 Learning Center checks", color: "#e879a6" });
+    list.push({ id: "world-explorer", name: "World Explorer", icon: "globe", how: "Complete all 5 locations", color: "#e6b740" });
     return list;
   }
 
@@ -49,9 +49,9 @@ const ProgressView = (() => {
         ${nextLoc ? `
           <a class="pg-next card" href="#/loc/${nextLoc.id}" style="--c:${nextLoc.color}">
             <img src="${nextLoc.img}" alt="">
-            <div><small>Up next</small><b>${nextLoc.name}</b><span>${nextLoc.blurb}</span><em>Start →</em></div>
+            <div><small>Up next</small><b>${nextLoc.name}</b><span>${nextLoc.blurb}</span><em>Start ${icon("arrow-right", 15)}</em></div>
           </a>` : `
-          <div class="pg-next card done"><div><small>All locations complete!</small><b>🎉 You explored the whole AIverse</b><span>Retake quizzes or review the Learning Center anytime.</span></div></div>`}
+          <div class="pg-next card done"><div><small>All locations complete!</small><b>You explored the whole AIverse</b><span>Retake quizzes or review the Learning Center anytime.</span></div></div>`}
       </div>
 
       <div class="pg-stats">
@@ -76,8 +76,8 @@ const ProgressView = (() => {
           <div class="pg-loc card" style="--c:${l.color}">
             <img src="${l.img}" alt="">
             <div class="pg-loc-main">
-              <div class="pg-loc-head"><b>${l.name}</b>${n === 4 ? '<span class="pg-done">✓ Complete</span>' : ""}</div>
-              <div class="pg-steps">${steps.map(([s, ok]) => `<span class="${ok ? "ok" : ""}">${ok ? "✓" : "○"} ${s}</span>`).join("")}</div>
+              <div class="pg-loc-head"><b>${l.name}</b>${n === 4 ? `<span class="pg-done">${icon("check", 12)} Complete</span>` : ""}</div>
+              <div class="pg-steps">${steps.map(([s, ok]) => `<span class="${ok ? "ok" : ""}">${icon(ok ? "circle-check" : "circle-dashed", 14)} ${s}</span>`).join("")}</div>
               <div class="pg-bar"><div style="width:${n * 25}%"></div></div>
             </div>
             <a class="btn" href="#/loc/${l.id}">${label}</a>
@@ -89,7 +89,7 @@ const ProgressView = (() => {
       <div class="pg-secs">
         ${sections.map(s => `
           <a class="pg-sec card ${has(`lc-${s.id}`) ? "ok" : ""}" href="#/learn/${s.id}" style="--c:${s.color}">
-            <span class="ic">${s.icon}</span><div><b>${s.name}</b><small>${has(`lc-${s.id}`) ? "✓ Section check passed" : "Section check not passed yet"}</small></div>
+            <span class="ic">${icon(s.icon, 20)}</span><div><b>${s.name}</b><small>${has(`lc-${s.id}`) ? "Section check passed" : "Section check not passed yet"}</small></div>
           </a>`).join("")}
       </div>
 
@@ -98,7 +98,7 @@ const ProgressView = (() => {
         ${allBadges.map(b => {
           const got = st.badges.includes(b.id);
           return `<div class="pg-badge card ${got ? "got" : "locked"}" style="--c:${b.color}">
-            <span class="ic">${got ? b.icon : "🔒"}</span><b>${b.name}</b><small>${got ? "Unlocked!" : b.how}</small>
+            <span class="ic">${icon(got ? b.icon : "lock-keyhole", got ? 26 : 20)}</span><b>${b.name}</b><small>${got ? "Unlocked!" : b.how}</small>
           </div>`;
         }).join("")}
       </div>

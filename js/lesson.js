@@ -173,6 +173,7 @@ const LessonView = (() => {
     const firstTime = AIverse.awardOnce(`${loc.id}-complete`, 20, `${loc.name} complete`);
     AIverse.markComplete(loc.id);
     if (data.badge) AIverse.awardBadge(data.badge.id, data.badge.name);
+    if ((window.LOCATIONS || []).every(l => AIverse.isComplete(l.id))) AIverse.awardBadge("world-explorer", "World Explorer");
 
     body.innerHTML = `
       <div class="lp-done">

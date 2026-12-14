@@ -60,7 +60,31 @@ const AIverse = (() => {
     setTimeout(() => toast(`Badge unlocked: ${name}`), 800);
   }
 
-  function reset() { state = defaultState(); save(); renderXP(); route(); }
+  // Erase everything and restart from the world map
+  function reset() {
+    state = defaultState();
+    save();
+    try { sessionStorage.setItem("aiverse-reset", "1"); } catch (e) {}
+    location.hash = "#/";
+    location.reload();
+  }
+
+  // Turn a button into a two-click "are you sure?" reset button (no pop-up dialog)
+  function resetButton(btn, label) {
+    let armed = false, timer;
+    btn.addEventListener("click", () => {
+      if (!armed) {
+        armed = true;
+        btn.dataset.label = btn.innerHTML;
+        btn.innerHTML = "Click again to erase everything";
+        btn.classList.add("danger");
+        timer = setTimeout(() => { armed = false; btn.innerHTML = btn.dataset.label; btn.classList.remove("danger"); }, 4000);
+      } else {
+        clearTimeout(timer);
+        reset();
+      }
+    });
+  }
 
   // ----- Toast -----
   let toastTimer;
@@ -92,7 +116,10 @@ const AIverse = (() => {
   function register(page, fn) { renderers[page] = fn; }
 
   window.addEventListener("hashchange", route);
-  document.addEventListener("DOMContentLoaded", () => { renderXP(); route(); });
+  document.addEventListener("DOMContentLoaded", () => {
+    renderXP(); route();
+    try { if (sessionStorage.getItem("aiverse-reset")) { sessionStorage.removeItem("aiverse-reset"); setTimeout(() => toast("Progress reset. Your adventure starts over!"), 400); } } catch (e) {}
+  });
 
-  return { get state() { return state; }, addXP, awardOnce, markComplete, isComplete, awardBadge, toast, register, route, reset };
+  return { get state() { return state; }, addXP, awardOnce, markComplete, isComplete, awardBadge, toast, register, route, reset, resetButton };
 })();

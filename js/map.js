@@ -62,6 +62,7 @@ const MapView = (() => {
         <h2>See how AI works in the real world</h2>
         <p>Pick a location on the island to start its lesson. Each one has a short lesson, a hands-on activity, and a quiz.</p>
         <div class="map-intro-prog"><span class="mip-bar"><span></span></span><span class="mip-text"></span></div>
+        <button class="mip-reset" id="map-reset" hidden>${icon("rotate-ccw", 13)} Start over</button>
       </div>
       <nav class="loc-bar" id="loc-cards" aria-label="Locations"></nav>
       </div>
@@ -82,6 +83,7 @@ const MapView = (() => {
     });
 
     LOCATIONS.forEach(l => { const im = new Image(); im.src = l.img; });
+    AIverse.resetButton(wrap.querySelector("#map-reset"));
     built = true;
   }
 
@@ -219,6 +221,8 @@ const MapView = (() => {
     const n = LOCATIONS.filter(l => AIverse.isComplete(l.id)).length;
     wrap.querySelector(".mip-bar span").style.width = (n / LOCATIONS.length * 100) + "%";
     wrap.querySelector(".mip-text").textContent = `${n} of ${LOCATIONS.length} locations complete`;
+    // Only offer "Start over" once there is something to reset
+    wrap.querySelector("#map-reset").hidden = AIverse.state.xp === 0 && !AIverse.state.completed.length;
   }
 
   // ---------- Route: #/ or #/loc/<id> ----------

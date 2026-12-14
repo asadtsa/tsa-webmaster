@@ -104,8 +104,8 @@ const ProgressView = (() => {
       </div>
 
       <div class="pg-reset">
-        <button class="btn secondary" id="pg-reset">Reset all progress</button>
-        <small>Progress is saved in this browser only.</small>
+        <button class="btn secondary" id="pg-reset">${icon("rotate-ccw", 15)} Reset all progress</button>
+        <small>Erases all XP, badges, and completed lessons so you can redo AIverse from the start. Progress is saved in this browser only.</small>
       </div>`;
 
     // Animate the level ring
@@ -115,18 +115,7 @@ const ProgressView = (() => {
     }));
 
     // Two-click reset (no pop-up dialog)
-    const btn = root.querySelector("#pg-reset");
-    let armed = false, timer;
-    btn.addEventListener("click", () => {
-      if (!armed) {
-        armed = true; btn.textContent = "Click again to erase everything"; btn.classList.add("danger");
-        timer = setTimeout(() => { armed = false; btn.textContent = "Reset all progress"; btn.classList.remove("danger"); }, 4000);
-      } else {
-        clearTimeout(timer);
-        AIverse.reset();
-        AIverse.toast("Progress reset");
-      }
-    });
+    AIverse.resetButton(root.querySelector("#pg-reset"));
   }
 
   AIverse.register("progress", render);

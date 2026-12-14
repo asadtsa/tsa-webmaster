@@ -132,3 +132,14 @@
   }
   .map-vignette { background: none; }
 }
+
+/* Start over (reset) button in the sidebar */
+.mip-reset {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; cursor: pointer;
+  font: inherit; font-size: .78rem; font-weight: 500; color: var(--muted);
+  background: transparent; border: 1px solid var(--line-2); border-radius: 6px; padding: 5px 10px; transition: all .15s;
+}
+.mip-reset:hover { color: var(--text); background: var(--surface-3); }
+.mip-reset.danger { color: #09090b; background: var(--bad); border-color: var(--bad); }
+.mip-reset[hidden] { display: none; }
+@media (max-width: 860px) { .mip-reset { margin-top: 8px; } }

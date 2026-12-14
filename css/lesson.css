@@ -238,3 +238,5 @@
 @media (max-width: 860px) {
   .lp-head { position: static; }
 }
+
+.lp-trophy.fail { color: var(--muted); background: var(--surface-2); border-color: var(--line-2); }

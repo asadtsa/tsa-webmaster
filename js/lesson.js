@@ -169,8 +169,34 @@ const LessonView = (() => {
   }
 
   // ---------- Step 5: Complete ----------
+  const PASS = 0.75; // need 75% (3 of 4) to complete a location
+
   function renderComplete() {
     const total = data.quiz.length;
+    const need = Math.ceil(total * PASS);
+    const passed = quiz.correct >= need;
+    const retry = () => { quiz = { i: 0, correct: 0, answered: false }; show(3); };
+
+    if (!passed) {
+      const already = AIverse.isComplete(loc.id);
+      body.innerHTML = `
+        <div class="lp-done">
+          <div class="lp-trophy fail">${icon("rotate-ccw", 28)}</div>
+          <h3>Almost there</h3>
+          <p>You got <b>${quiz.correct} / ${total}</b> right. You need at least <b>${need} / ${total}</b> to complete ${loc.name}${data.badge ? ` and earn the <b>${data.badge.name}</b> badge` : ""}.</p>
+          ${already ? `<p class="lp-note">You already completed this location before, so your badge is safe.</p>` : ""}
+          <div class="lp-fact"><b>Tip</b><p>Review the concept cards, then try the quiz again. The explanations after each question point to the right ideas.</p></div>
+          <div class="lp-done-btns">
+            <button class="btn" id="lp-retry">Retake quiz</button>
+            <button class="btn secondary" id="lp-review">${icon("book-open", 16)} Review lesson</button>
+          </div>
+        </div>`;
+      body.querySelector("#lp-retry").addEventListener("click", retry);
+      body.querySelector("#lp-review").addEventListener("click", () => { learnIdx = 0; show(1); });
+      setButtons({ hide: true });
+      return;
+    }
+
     const firstTime = AIverse.awardOnce(`${loc.id}-complete`, 20, `${loc.name} complete`);
     AIverse.markComplete(loc.id);
     if (data.badge) AIverse.awardBadge(data.badge.id, data.badge.name);
@@ -189,7 +215,7 @@ const LessonView = (() => {
           <button class="btn secondary" id="lp-retry">Retake quiz</button>
         </div>
       </div>`;
-    body.querySelector("#lp-retry").addEventListener("click", () => { quiz = { i: 0, correct: 0, answered: false }; show(3); });
+    body.querySelector("#lp-retry").addEventListener("click", retry);
     setButtons({ hide: true });
   }
 
